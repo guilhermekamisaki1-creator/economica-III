@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema Agropecuário no Brasil e no Mundo — Aula completa de Geografia Agrária</title>
+<meta name="description" content="Aula completa e aprofundada de Geografia Agrária: espaço rural, sistemas de produção, solos, estrutura fundiária, reforma agrária, modelos agrícolas, soja, café, cana, pecuária e o comércio global de commodities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   SISTEMA AGROPECUÁRIO — folha de estilo única
+   Paleta derivada dos solos brasileiros:
+   terra roxa · massapê · cerrado (latossolo ocre) · lavoura
+   ============================================================ */
+
+:root{
+  --bg:        #F7F2E8;
+  --paper:     #FFFDF8;
+  --paper-2:   #FBF6EC;
+  --ink:       #241F1A;
+  --ink-2:     #5B5148;
+  --ink-3:     #877B6E;
+  --line:      #E5DAC6;
+  --line-2:    #D6C7AC;
+
+  --terra:     #A3402C;   /* terra roxa — acento principal */
+  --terra-lt:  #F3E2DC;
+  --cerrado:   #B87A1E;   /* latossolo / ocre */
+  --cerrado-lt:#F8EBD3;
+  --lavoura:   #4C6B3C;   /* verde lavoura */
+  --lavoura-lt:#E6EDE0;
+  --agua:      #3B6577;   /* várzea / água */
+  --agua-lt:   #E1EAEE;
+  --massape:   #2F2B26;   /* massapê */
+
+  --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --wrap: 1180px;
+  --rad: 4px;
+  --shadow: 0 1px 2px rgba(47,43,38,.05), 0 8px 24px -16px rgba(47,43,38,.28);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth; scroll-padding-top:104px; -webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.72;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+
+/* textura sutil de papel de apostila */
+body::before{
+  content:"";
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    radial-gradient(circle at 20% 12%, rgba(184,122,30,.05), transparent 42%),
+    radial-gradient(circle at 82% 68%, rgba(163,64,44,.045), transparent 46%);
+}
+
+.wrap{width:min(100% - 2.4rem, var(--wrap)); margin-inline:auto; position:relative; z-index:1}
+.narrow{width:min(100% - 2.4rem, 900px); margin-inline:auto}
+
+/* ---------- barra de progresso ---------- */
+#progress{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:linear-gradient(90deg, var(--lavoura), var(--cerrado) 55%, var(--terra));
+  z-index:120; transition:width .12s linear;
+}
+
+/* ---------- navegação ---------- */
+.topbar{
+  position:sticky; top:0; z-index:100;
+  background:rgba(247,242,232,.93);
+  backdrop-filter:saturate(150%) blur(12px);
+  -webkit-backdrop-filter:saturate(150%) blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex; align-items:center; gap:1.25rem; padding:.55rem 0; min-height:58px}
+.brand{
+  font-family:var(--display); font-weight:700; font-size:1rem; letter-spacing:-.01em;
+  color:var(--ink); text-decoration:none; white-space:nowrap; flex-shrink:0;
+  display:flex; align-items:center; gap:.55rem;
+}
+.brand .glyph{
+  width:22px; height:22px; border-radius:3px; flex-shrink:0;
+  background:linear-gradient(180deg,#6B5A3E 0 26%, var(--terra) 26% 55%, var(--cerrado) 55% 80%, #9A9187 80% 100%);
+  border:1px solid rgba(47,43,38,.25);
+}
+nav.chapters{
+  display:flex; gap:.15rem; overflow-x:auto; scrollbar-width:thin;
+  -ms-overflow-style:none; padding-bottom:2px;
+}
+nav.chapters::-webkit-scrollbar{height:3px}
+nav.chapters::-webkit-scrollbar-thumb{background:var(--line-2); border-radius:3px}
+nav.chapters a{
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.02em; text-transform:uppercase;
+  color:var(--ink-3); text-decoration:none; padding:.4rem .5rem; border-radius:3px;
+  white-space:nowrap; transition:color .15s, background .15s; border-bottom:2px solid transparent;
+}
+nav.chapters a:hover{color:var(--terra); background:var(--terra-lt)}
+nav.chapters a.active{color:var(--terra); border-bottom-color:var(--terra); font-weight:700}
+a:focus-visible, button:focus-visible, summary:focus-visible{
+  outline:2px solid var(--terra); outline-offset:3px; border-radius:2px;
+}
+
+/* ---------- capa ---------- */
+.hero{padding:4.5rem 0 3rem; position:relative}
+.hero .eyebrow{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--terra); margin:0 0 1.1rem; display:flex; align-items:center; gap:.7rem; flex-wrap:wrap;
+}
+.hero .eyebrow::after{content:""; flex:1; height:1px; background:var(--line-2); min-width:30px}
+.hero h1{
+  font-family:var(--display); font-weight:900; font-size:clamp(2.5rem, 7.4vw, 5.1rem);
+  line-height:.98; letter-spacing:-.035em; margin:0 0 1.4rem; color:var(--massape);
+  font-variation-settings:'SOFT' 0,'WONK' 1;
+}
+.hero h1 em{font-style:normal; color:var(--terra)}
+.hero .lede{
+  font-size:1.15rem; color:var(--ink-2); max-width:60ch; margin:0 0 2.2rem; line-height:1.68;
+}
+.hero-meta{
+  display:flex; flex-wrap:wrap; gap:.5rem 1.6rem; font-family:var(--mono);
+  font-size:.72rem; color:var(--ink-3); text-transform:uppercase; letter-spacing:.08em;
+  padding-top:1.4rem; border-top:1px solid var(--line);
+}
+.hero-meta b{color:var(--ink-2); font-weight:500}
+
+/* estratos = assinatura visual (perfil de solo) */
+.strata{display:flex; height:9px; border-radius:2px; overflow:hidden; margin:2.4rem 0 0; border:1px solid rgba(47,43,38,.14)}
+.strata i{display:block; height:100%}
+.strata i:nth-child(1){flex:1.1; background:#4E4126}
+.strata i:nth-child(2){flex:1.5; background:#6B5A3E}
+.strata i:nth-child(3){flex:2.4; background:var(--terra)}
+.strata i:nth-child(4){flex:2; background:var(--cerrado)}
+.strata i:nth-child(5){flex:1.4; background:#A79C8C}
+
+/* ---------- seções ---------- */
+section.mod{padding:3.6rem 0 1rem; scroll-margin-top:100px}
+.mod-head{margin-bottom:2rem; padding-bottom:1.1rem; border-bottom:2px solid var(--massape); position:relative}
+.mod-head .num{
+  font-family:var(--mono); font-size:.72rem; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--terra); display:block; margin-bottom:.5rem; font-weight:700;
+}
+.mod-head h2{
+  font-family:var(--display); font-weight:700; font-size:clamp(1.65rem, 3.9vw, 2.5rem);
+  line-height:1.08; letter-spacing:-.025em; margin:0; color:var(--massape);
+}
+.mod-head p.sub{margin:.7rem 0 0; color:var(--ink-2); font-size:1.02rem; max-width:74ch}
+
+h3{
+  font-family:var(--display); font-weight:700; font-size:1.42rem; line-height:1.22;
+  letter-spacing:-.018em; margin:2.6rem 0 .85rem; color:var(--massape);
+  display:flex; align-items:baseline; gap:.6rem; flex-wrap:wrap;
+}
+h3::before{
+  content:""; width:14px; height:3px; background:var(--terra); flex-shrink:0;
+  transform:translateY(-.32em); border-radius:2px;
+}
+h4{
+  font-family:var(--body); font-weight:700; font-size:1.02rem; letter-spacing:.005em;
+  margin:1.7rem 0 .5rem; color:var(--massape);
+}
+h5{
+  font-family:var(--mono); font-weight:700; font-size:.74rem; letter-spacing:.13em;
+  text-transform:uppercase; margin:1.4rem 0 .5rem; color:var(--ink-3);
+}
+p{margin:0 0 1rem}
+strong{font-weight:700; color:var(--massape)}
+em.t{font-style:normal; color:var(--terra); font-weight:600}
+
+ul,ol{margin:0 0 1.1rem; padding-left:1.35rem}
+li{margin-bottom:.5rem}
+li::marker{color:var(--terra)}
+ul.clean{list-style:none; padding-left:0}
+ul.clean li{
+  position:relative; padding-left:1.5rem; margin-bottom:.72rem;
+}
+ul.clean li::before{
+  content:"→"; position:absolute; left:0; top:0; color:var(--terra);
+  font-family:var(--mono); font-size:.85rem;
+}
+ul.check{list-style:none; padding-left:0}
+ul.check li{position:relative; padding-left:1.7rem; margin-bottom:.6rem}
+ul.check li::before{
+  content:""; position:absolute; left:.15rem; top:.62em; width:8px; height:8px;
+  background:var(--lavoura); border-radius:50%;
+}
+
+/* ---------- cartões e caixas ---------- */
+.card{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--rad);
+  padding:1.5rem 1.6rem; margin:1.4rem 0; box-shadow:var(--shadow);
+}
+.card > :first-child{margin-top:0}
+.card > :last-child{margin-bottom:0}
+
+.box{
+  border-left:3px solid var(--ink-3); background:var(--paper);
+  padding:1.15rem 1.35rem; margin:1.4rem 0; border-radius:0 var(--rad) var(--rad) 0;
+  border-top:1px solid var(--line); border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+}
+.box > :first-child{margin-top:0}
+.box > :last-child{margin-bottom:0}
+.box .tag{
+  font-family:var(--mono); font-size:.68rem; font-weight:700; letter-spacing:.13em;
+  text-transform:uppercase; display:block; margin-bottom:.5rem;
+}
+
+.box.comp{border-left-color:var(--agua); background:var(--agua-lt)}
+.box.comp .tag{color:var(--agua)}
+.box.trap{border-left-color:var(--terra); background:var(--terra-lt)}
+.box.trap .tag{color:var(--terra)}
+.box.prova{border-left-color:var(--cerrado); background:var(--cerrado-lt)}
+.box.prova .tag{color:#8C5C12}
+.box.key{border-left-color:var(--lavoura); background:var(--lavoura-lt)}
+.box.key .tag{color:var(--lavoura)}
+.box.warn{border-left-color:var(--massape); background:#EFEAE0}
+.box.warn .tag{color:var(--massape)}
+
+/* ---------- grades ---------- */
+.grid{display:grid; gap:1.1rem; margin:1.4rem 0}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:880px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.tile{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--rad);
+  padding:1.15rem 1.2rem; position:relative;
+}
+.tile h4{margin-top:0}
+.tile > :last-child{margin-bottom:0}
+.tile .cap{
+  font-family:var(--mono); font-size:.67rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--ink-3); display:block; margin-bottom:.4rem;
+}
+.tile.accent-t{border-top:3px solid var(--terra)}
+.tile.accent-c{border-top:3px solid var(--cerrado)}
+.tile.accent-l{border-top:3px solid var(--lavoura)}
+.tile.accent-a{border-top:3px solid var(--agua)}
+
+/* números grandes */
+.stat{font-family:var(--display); font-weight:900; font-size:2.1rem; line-height:1; color:var(--terra); letter-spacing:-.03em; display:block}
+.stat.alt{color:var(--lavoura)}
+.stat.alt2{color:var(--cerrado)}
+.stat + .lbl{font-family:var(--mono); font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-3); display:block; margin-top:.45rem}
+
+/* ---------- tabelas ---------- */
+.tbl-wrap{overflow-x:auto; margin:1.4rem 0; border:1px solid var(--line); border-radius:var(--rad); background:var(--paper); box-shadow:var(--shadow)}
+table{width:100%; border-collapse:collapse; font-size:.9rem; min-width:520px}
+caption{
+  caption-side:top; text-align:left; padding:1rem 1.1rem .3rem;
+  font-family:var(--mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3);
+}
+th,td{padding:.62rem .9rem; text-align:left; border-bottom:1px solid var(--line); vertical-align:top}
+thead th{
+  background:var(--massape); color:#F7F2E8; font-family:var(--mono); font-weight:500;
+  font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; border-bottom:none;
+}
+tbody tr:nth-child(even){background:var(--paper-2)}
+tbody tr:hover{background:var(--cerrado-lt)}
+tbody tr.total{background:var(--massape) !important; color:#F7F2E8; font-weight:700}
+tbody tr.total td{border-bottom:none}
+td.num, th.num{font-family:var(--mono); font-size:.83rem; text-align:right; white-space:nowrap}
+td.hl{color:var(--terra); font-weight:700}
+table .rowlab{font-weight:600; color:var(--massape)}
+
+/* ---------- esquemas em texto ---------- */
+.schema{
+  font-family:var(--mono); font-size:.82rem; line-height:1.85; white-space:pre;
+  overflow-x:auto; background:var(--massape); color:#EDE4D4;
+  padding:1.35rem 1.5rem; border-radius:var(--rad); margin:1.4rem 0;
+  box-shadow:var(--shadow); tab-size:2;
+}
+.schema b{color:var(--cerrado); font-weight:700}
+.schema i{color:#9CC08A; font-style:normal}
+.schema u{color:#E6A98F; text-decoration:none}
+.schema .dim{color:#8F857A}
+
+/* fluxo horizontal */
+.flow{display:flex; align-items:stretch; gap:0; flex-wrap:wrap; margin:1.4rem 0}
+.flow .step{
+  flex:1; min-width:150px; background:var(--paper); border:1px solid var(--line);
+  padding:.9rem 1rem; position:relative;
+}
+.flow .step + .step{border-left:none}
+@media(max-width:620px){
+  .flow .step{min-width:100%; border-left:1px solid var(--line) !important}
+  .flow .step + .step{border-top:none}
+}
+.flow .step .n{
+  font-family:var(--mono); font-size:.65rem; letter-spacing:.12em; color:var(--terra);
+  text-transform:uppercase; display:block; margin-bottom:.3rem; font-weight:700;
+}
+.flow .step strong{display:block; font-size:.95rem; margin-bottom:.15rem}
+.flow .step span.d{font-size:.85rem; color:var(--ink-2); display:block; line-height:1.5}
+
+/* comparação lado a lado */
+.versus{display:grid; grid-template-columns:1fr auto 1fr; gap:0; align-items:stretch; margin:1.5rem 0}
+@media(max-width:760px){.versus{grid-template-columns:1fr}}
+.versus .side{background:var(--paper); border:1px solid var(--line); padding:1.25rem 1.35rem}
+.versus .side.a{border-top:3px solid var(--lavoura)}
+.versus .side.b{border-top:3px solid var(--terra)}
+.versus .mid{
+  display:flex; align-items:center; justify-content:center; padding:0 .9rem;
+  font-family:var(--display); font-weight:900; font-size:1.05rem; color:var(--ink-3);
+  background:var(--bg);
+}
+@media(max-width:760px){.versus .mid{padding:.5rem; border-left:1px solid var(--line); border-right:1px solid var(--line)}}
+.versus .side h4{margin-top:0}
+.versus .side ul{margin-bottom:0}
+
+/* ---------- SVG ---------- */
+figure{margin:1.6rem 0; background:var(--paper); border:1px solid var(--line); border-radius:var(--rad); padding:1.3rem; box-shadow:var(--shadow)}
+figure svg{display:block; width:100%; height:auto}
+figcaption{
+  font-family:var(--mono); font-size:.7rem; color:var(--ink-3); margin-top:.9rem;
+  padding-top:.7rem; border-top:1px solid var(--line); line-height:1.6; letter-spacing:.02em;
+}
+
+/* ---------- vídeos ---------- */
+.vid-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:1rem; margin:1.5rem 0}
+a.vid{
+  display:flex; flex-direction:column; gap:.5rem; text-decoration:none; color:inherit;
+  background:var(--paper); border:1px solid var(--line); border-left:3px solid var(--terra);
+  padding:1.1rem 1.2rem; border-radius:0 var(--rad) var(--rad) 0;
+  transition:transform .16s ease, box-shadow .16s ease, border-left-color .16s ease;
+}
+a.vid:hover{transform:translateY(-2px); box-shadow:0 10px 26px -14px rgba(47,43,38,.4); border-left-color:var(--cerrado)}
+a.vid .ch{font-family:var(--mono); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3)}
+a.vid .tt{font-family:var(--display); font-weight:700; font-size:1.03rem; line-height:1.25; color:var(--massape)}
+a.vid .ds{font-size:.87rem; color:var(--ink-2); line-height:1.55}
+a.vid .go{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--terra); font-weight:700; margin-top:.15rem; display:flex; align-items:center; gap:.4rem;
+}
+
+/* ---------- flashcards / quiz ---------- */
+details.q{
+  background:var(--paper); border:1px solid var(--line); border-radius:var(--rad);
+  margin:.7rem 0; overflow:hidden;
+}
+details.q summary{
+  cursor:pointer; padding:.95rem 1.2rem; font-weight:600; color:var(--massape);
+  list-style:none; display:flex; gap:.8rem; align-items:flex-start; transition:background .15s;
+}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary:hover{background:var(--cerrado-lt)}
+details.q summary .qn{
+  font-family:var(--mono); font-size:.72rem; color:var(--terra); font-weight:700;
+  flex-shrink:0; padding-top:.18em;
+}
+details.q summary::after{
+  content:"+"; margin-left:auto; font-family:var(--mono); color:var(--ink-3); font-size:1.05rem; flex-shrink:0;
+}
+details.q[open] summary::after{content:"−"}
+details.q[open] summary{background:var(--paper-2); border-bottom:1px solid var(--line)}
+details.q .a{padding:1.05rem 1.2rem 1.15rem 3.1rem; font-size:.95rem; color:var(--ink-2); background:var(--paper-2)}
+details.q .a > :last-child{margin-bottom:0}
+details.q .a b{color:var(--terra)}
+
+/* ---------- rodapé ---------- */
+footer{
+  margin-top:4rem; padding:2.6rem 0 3.5rem; border-top:2px solid var(--massape);
+  font-size:.88rem; color:var(--ink-3);
+}
+footer .fgrid{display:grid; grid-template-columns:1.4fr 1fr; gap:2rem}
+@media(max-width:700px){footer .fgrid{grid-template-columns:1fr}}
+footer h4{margin-top:0; color:var(--massape)}
+footer a{color:var(--terra)}
+
+/* botão topo */
+#totop{
+  position:fixed; right:1.2rem; bottom:1.2rem; z-index:90;
+  width:42px; height:42px; border-radius:50%; border:1px solid var(--line-2);
+  background:var(--paper); color:var(--terra); cursor:pointer; font-size:1rem;
+  box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:opacity .2s, transform .2s;
+  display:grid; place-items:center; font-family:var(--mono);
+}
+#totop.on{opacity:1; pointer-events:auto}
+#totop:hover{transform:translateY(-2px)}
+
+/* utilidades */
+.mono{font-family:var(--mono); font-size:.85em}
+.small{font-size:.88rem; color:var(--ink-2)}
+.tiny{font-size:.78rem; color:var(--ink-3)}
+.center{text-align:center}
+hr.rule{border:none; border-top:1px solid var(--line); margin:2.6rem 0}
+.pill{
+  display:inline-block; font-family:var(--mono); font-size:.68rem; letter-spacing:.08em;
+  text-transform:uppercase; padding:.2rem .5rem; border-radius:2px; margin:0 .25rem .3rem 0;
+  background:var(--cerrado-lt); color:#8C5C12; border:1px solid #E3CC9E;
+}
+.pill.t{background:var(--terra-lt); color:var(--terra); border-color:#E8C9C0}
+.pill.l{background:var(--lavoura-lt); color:var(--lavoura); border-color:#CFDBC5}
+.pill.a{background:var(--agua-lt); color:var(--agua); border-color:#C6D8DE}
+
+/* ---------- impressão ---------- */
+@media print{
+  :root{--bg:#fff; --paper:#fff}
+  body{font-size:11pt; line-height:1.5}
+  body::before, .topbar, #progress, #totop{display:none !important}
+  section.mod{padding:1rem 0; break-inside:auto}
+  .mod-head{break-after:avoid}
+  h3,h4{break-after:avoid}
+  .card,.box,.tile,figure,.tbl-wrap,a.vid{break-inside:avoid; box-shadow:none}
+  .schema{background:#fff; color:#000; border:1px solid #999}
+  .schema b,.schema i,.schema u,.schema .dim{color:#000}
+  thead th{background:#333 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  details.q{break-inside:avoid}
+  details.q .a{display:block !important}
+  a.vid::after{content:" (" attr(href) ")"; font-size:8pt; color:#555; word-break:break-all}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#topo"><span class="glyph"></span>Geografia Agrária</a>
+    <nav class="chapters" aria-label="Índice da aula">
+      <a href="#m1">01 Sistemas</a>
+      <a href="#m2">02 Potencial</a>
+      <a href="#m3">03 Solos</a>
+      <a href="#m4">04 Fundiária</a>
+      <a href="#m5">05 Reforma</a>
+      <a href="#m6">06 Períodos</a>
+      <a href="#m7">07 Modelos</a>
+      <a href="#m8">08 Produções</a>
+      <a href="#m9">09 Pecuária</a>
+      <a href="#m10">10 Agricluster</a>
+      <a href="#m11">11 Mundo</a>
+      <a href="#m12">12 Pegadinhas</a>
+      <a href="#m13">13 Cai na prova</a>
+      <a href="#m14">14 Vídeos</a>
+      <a href="#m15">15 Revisão</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ============================ CAPA ============================ -->
+<div class="wrap hero">
+  <p class="eyebrow">Aula completa · 2º ano EM · FUVEST · Unicamp · Unesp · ENEM</p>
+  <h1>Sistema<br>Agropecuário<br><em>no Brasil e no mundo</em></h1>
+  <p class="lede">
+    Do conceito de espaço rural até o mercado global de commodities: sistemas de produção,
+    solos e sua degradação, estrutura fundiária, reforma agrária, os três modelos agrícolas
+    brasileiros, as grandes lavouras (soja, café, cana), a pecuária e o lugar do Brasil na
+    disputa mundial por alimentos.
+  </p>
+  <div class="hero-meta">
+    <span><b>Base:</b> slides “Espaço Agrário no Brasil” (Prof. Ribeiro) + anotações de lousa</span>
+    <span><b>15 módulos</b></span>
+    <span><b>Vídeos verificados</b></span>
+    <span><b>Otimizado para impressão</b></span>
+  </div>
+  <div class="strata" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="tiny" style="margin-top:.7rem">
+    Os estratos acima são a assinatura desta aula: horizonte orgânico, horizonte A, terra roxa,
+    latossolo e rocha-mãe — a mesma sequência que você vai estudar no Módulo 03.
+  </p>
+</div>
+
+<!-- ============================ MAPA MENTAL ============================ -->
+<div class="wrap">
+  <section class="mod" id="m0" style="padding-top:1.5rem">
+    <div class="mod-head">
+      <span class="num">Módulo 00 — Panorama</span>
+      <h2>O mapa mental de toda a matéria</h2>
+      <p class="sub">
+        Esta é a reconstrução do esquema-síntese da lousa. Antes de entrar em qualquer detalhe,
+        fixe estas <strong>três portas de entrada</strong>: pelos <em class="t">modelos</em>, pelos
+        <em class="t">períodos</em> ou pelas <em class="t">produções</em>. Toda questão de vestibular
+        sobre o campo brasileiro entra por uma delas.
+      </p>
+    </div>
+
+<div class="schema" role="img" aria-label="Mapa mental da agropecuária brasileira dividido em modelos, períodos e produções">
+                         ┌─────────────────────┐
+                         │   <b>AGROPECUÁRIA</b>      │
+                         └──────────┬──────────┘
+            ┌───────────────────────┼───────────────────────┐
+            ▼                       ▼                       ▼
+      <b>1) MODELOS</b>              <b>2) PERÍODOS</b>             <b>3) PRODUÇÕES</b>
+            │                       │                       │
+   ┌────────┴────────┐     ┌────────┴────────┐     ┌────────┴────────┐
+   ▼                 ▼     ▼        ▼        ▼     ▼                 ▼
+<u>AG. TRADICIONAL</u>  <u>AG. MODERNA</u>  <i>até 1940</i> <i>1940–2000</i> <i>séc. XXI</i>  <u>SOJA</u>          <u>CAFÉ / CANA</u>
+   │                 │        │        │        │        │                 │
+subsistência    ┌────┴────┐   │   Revolução   Cadeias   1ª frente:      cadeia
+jardinagem      ▼         ▼   │     Verde     agro-     GO, MS, MT      sucroalcooleira
+             <b>FAMILIAR</b>  <b>PATRONAL</b> │  (insumos,  industriais  2ª frente:      → etanol (SP)
+             80%       15%    │  mecanização, │        MA, TO, PI, BA   café bruto
+             alimentos  não-  │  transgenia)  │        Eixo Norte:      p/ exportação
+             mercado    alim. │               │        Ferrovia N-S     (SP, MG, ES)
+             interno   commo- │  êxodo rural  │        + Itaqui-MA
+             menor      dities│  expansão da  │        <span class="dim">custo menor,</span>
+             investim.  maior │  fronteira    │        <span class="dim">mercado + próximo</span>
+             cooperat.  invest│  agropecuária │
+             programas  cap.  │               └─ consolidação/expansão do
+             governam.  estr. │                  povoamento do CO/Amazônia
+                              │                  (terra barata + fertilidade
+                              └── plantations     corrigida do Cerrado)
+                                  subsistência
+</div>
+
+    <div class="box key">
+      <span class="tag">Leitura estratégica</span>
+      <p>
+        Note a lógica interna: os <strong>períodos</strong> explicam <em>por que</em> os
+        <strong>modelos</strong> convivem hoje (o tradicional não desapareceu, foi empurrado para as
+        margens), e os modelos explicam <em>o que</em> se produz e <em>para quem</em> — que é
+        exatamente o assunto das <strong>produções</strong>. Vestibular de elite adora pedir
+        justamente essa articulação, não a memorização isolada.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 1 ============================ -->
+  <section class="mod" id="m1">
+    <div class="mod-head">
+      <span class="num">Módulo 01 — Fundamentos</span>
+      <h2>Espaço rural, setor primário e os sistemas de produção</h2>
+      <p class="sub">Aqui está a base conceitual. Se este módulo ficar sólido, todo o resto é aplicação.</p>
+    </div>
+
+    <h3>1.1 O que é o espaço rural</h3>
+    <p>
+      A lousa começa com uma equivalência que parece óbvia, mas que organiza tudo:
+      <strong>espaço rural = espaço agropecuário</strong>. E “agropecuário” é uma palavra composta
+      que já traz a divisão interna do conteúdo:
+    </p>
+
+<div class="schema">
+   <b>ESPAÇO RURAL</b> = <b>ESPAÇO AGROPECUÁRIO</b> ────────► (<u>SETOR PRIMÁRIO</u>)
+                              │
+              ┌───────────────┴───────────────┐
+              ▼                               ▼
+        <i>AGRO</i> = <b>LAVOURAS</b>              <i>PECUÁRIA</i> = <b>CRIAÇÕES</b>
+        (agricultura: plantar)          (criar animais)
+</div>
+
+    <p>
+      O <strong>setor primário</strong> é o setor da economia que extrai ou produz matéria-prima
+      diretamente da natureza. Ele se opõe ao secundário (indústria, que transforma) e ao terciário
+      (comércio e serviços, que distribuem e atendem).
+    </p>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p>
+        O setor primário não é só agropecuária: inclui também o <strong>extrativismo</strong>
+        (vegetal, animal e mineral) e a <strong>pesca</strong>. E atenção a uma sutileza que cai:
+        o espaço rural <em>não</em> é sinônimo de setor primário. Hoje o campo abriga turismo rural,
+        agroindústrias, condomínios e serviços — o que os geógrafos chamam de
+        <strong>“novo rural”</strong> ou <strong>pluriatividade</strong>. Rural é um recorte
+        <em>espacial</em>; primário é um recorte <em>econômico</em>.
+      </p>
+    </div>
+
+    <h3>1.2 Produtividade: o conceito que separa tudo</h3>
+    <p>
+      Antes de classificar sistemas, é preciso entender o critério que os separa. Cuidado, porque
+      <strong>produção</strong> e <strong>produtividade</strong> não são a mesma coisa:
+    </p>
+
+    <div class="grid g2">
+      <div class="tile accent-l">
+        <span class="cap">Produção</span>
+        <h4>Quanto se colheu, no total</h4>
+        <p class="small">
+          É um número absoluto: 3 toneladas, 100 mil sacas, 10 milhões de cabeças.
+          Uma fazenda enorme e atrasada pode ter produção <em>alta</em>.
+        </p>
+      </div>
+      <div class="tile accent-t">
+        <span class="cap">Produtividade</span>
+        <h4>Quanto se colheu por unidade de área e de tempo</h4>
+        <p class="small">
+          É uma <em>razão</em>: toneladas por hectare, sacas por hectare por safra.
+          Mede eficiência, não tamanho. É o que a modernização técnica aumenta.
+        </p>
+      </div>
+    </div>
+
+    <p>
+      A lousa demonstra isso com dois experimentos mentais desenhados no canto. Vale a pena
+      reconstruí-los, porque é exatamente esse raciocínio que as bancas cobram:
+    </p>
+
+<figure>
+<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dois experimentos comparando produtividade: mesma produção em tempos diferentes e mesma produção em áreas diferentes">
+  <defs>
+    <style>
+      .lbl{font-family:'JetBrains Mono',monospace;font-size:12px;fill:#5B5148}
+      .lbl-b{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;fill:#241F1A}
+      .ttl{font-family:'Fraunces',Georgia,serif;font-size:15px;font-weight:700;fill:#2F2B26}
+      .out{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#A3402C;font-weight:700}
+    </style>
+  </defs>
+
+  <!-- EXPERIMENTO 1 -->
+  <text class="ttl" x="0" y="18">Experimento 1 — mesma área, mesma produção, tempos diferentes</text>
+  <rect x="10" y="34" width="96" height="76" fill="#F3E2DC" stroke="#A3402C" stroke-width="2"/>
+  <text class="lbl-b" x="46" y="78">3 T</text>
+  <text class="lbl" x="10" y="128">Propriedade A</text>
+  <text class="out" x="10" y="146">em 1 MÊS</text>
+
+  <rect x="200" y="34" width="96" height="76" fill="#EFEAE0" stroke="#877B6E" stroke-width="2"/>
+  <text class="lbl-b" x="236" y="78">3 T</text>
+  <text class="lbl" x="200" y="128">Propriedade B</text>
+  <text class="out" x="200" y="146" fill="#877B6E">em 2 ANOS</text>
+
+  <text x="130" y="78" class="lbl-b" style="font-size:20px">=</text>
+  <path d="M 320 72 L 356 72" stroke="#A3402C" stroke-width="2" marker-end="url(#ar)"/>
+  <text class="lbl-b" x="366" y="62">A é MUITO mais produtiva:</text>
+  <text class="lbl" x="366" y="82">mesmo resultado em 1/24 do tempo.</text>
+  <text class="lbl" x="366" y="100">Fator decisivo: TECNOLOGIA + manejo.</text>
+
+  <line x1="0" y1="168" x2="720" y2="168" stroke="#E5DAC6" stroke-width="1"/>
+
+  <!-- EXPERIMENTO 2 -->
+  <text class="ttl" x="0" y="196">Experimento 2 — mesmo tempo, mesma produção, áreas diferentes</text>
+  <rect x="10" y="212" width="58" height="52" fill="#E6EDE0" stroke="#4C6B3C" stroke-width="2"/>
+  <text class="lbl-b" x="30" y="244">1 T</text>
+  <text class="lbl" x="10" y="282">Prop. A — 1 mês</text>
+
+  <rect x="180" y="206" width="112" height="66" fill="#EFEAE0" stroke="#877B6E" stroke-width="2"/>
+  <text class="lbl-b" x="226" y="244">1 T</text>
+  <text class="lbl" x="180" y="288">Prop. B — 1 mês</text>
+
+  <text x="110" y="246" class="lbl-b" style="font-size:20px">=</text>
+  <path d="M 320 240 L 356 240" stroke="#4C6B3C" stroke-width="2" marker-end="url(#ag)"/>
+  <text class="lbl-b" x="366" y="230">A é mais produtiva:</text>
+  <text class="lbl" x="366" y="250">produziu o MESMO em MENOS ESPAÇO.</text>
+  <text class="lbl" x="366" y="268">“Produzir mais em menos espaço.”</text>
+
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#A3402C"/>
+    </marker>
+    <marker id="ag" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#4C6B3C"/>
+    </marker>
+  </defs>
+</svg>
+<figcaption>
+  Reconstrução dos dois esquemas do canto superior direito da lousa. A leitura de “2 anos” para a
+  propriedade B é a mais provável para a grafia manuscrita — o que importa é a lógica: produtividade
+  é razão entre produção, área e tempo.
+</figcaption>
+</figure>
+
+    <h3>1.3 Os dois sistemas de produção</h3>
+
+    <div class="versus">
+      <div class="side a">
+        <span class="cap">Sistema</span>
+        <h4>Extensivo</h4>
+        <ul class="clean">
+          <li><strong>Propriedades maiores</strong></li>
+          <li><strong>Baixa produtividade</strong> por hectare</li>
+          <li>Poucos insumos e pouca tecnologia por área</li>
+          <li>“Ganha na área”: compensa a baixa eficiência ocupando muito espaço</li>
+          <li>Na pecuária: gado <em>solto</em>, a pasto</li>
+        </ul>
+      </div>
+      <div class="mid">×</div>
+      <div class="side b">
+        <span class="cap">Sistema</span>
+        <h4>Intensivo</h4>
+        <ul class="clean">
+          <li><strong>Propriedades menores</strong></li>
+          <li><strong>Maior produtividade</strong> por hectare</li>
+          <li>Concentra capital, técnica e/ou trabalho na mesma área</li>
+          <li>“Ganha na eficiência”: produz mais no mesmo espaço</li>
+          <li>Na pecuária: <em>confinamento</em></li>
+        </ul>
+      </div>
+    </div>
+
+    <p>A lousa detalha de que a produtividade depende — e essa tríade é ouro para questões dissertativas:</p>
+
+<div class="schema">
+  <b>PRODUTIVIDADE</b> depende de:
+        │
+        ├──► <i>TECNOLOGIA</i>      máquinas, insumos, sementes melhoradas, irrigação
+        ├──► <i>TRABALHADORES</i>   quantidade e, sobretudo, qualificação da mão de obra
+        └──► <i>CLIMA</i>           regularidade das chuvas, temperatura, ausência de extremos
+</div>
+
+    <div class="box trap">
+      <span class="tag">Pegadinha clássica</span>
+      <p>
+        <strong>Extensivo ≠ pouco produtivo em termos absolutos.</strong> A pecuária extensiva
+        brasileira produz um rebanho gigantesco — mas com <em>baixíssima</em> lotação por hectare
+        (poucas cabeças/ha). Quando a banca diz “a pecuária brasileira é pouco produtiva”, ela fala
+        de <strong>produtividade por área</strong>, não de volume total. O Brasil é, ao mesmo tempo,
+        campeão de produção e mediano em produtividade em várias cadeias.
+      </p>
+      <p style="margin-bottom:0">
+        Segunda armadilha: <strong>intensivo não significa “grande”, e extensivo não significa
+        “atrasado”</strong>. Uma horta familiar de 2 hectares com estufa é intensiva; uma fazenda de
+        soja de 5 mil hectares totalmente mecanizada é, tecnicamente, um sistema
+        <em>extensivo em área</em> e <em>intensivo em capital</em>.
+      </p>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p>
+        Existe um refinamento que separa o aluno mediano do aluno de ponta:
+        <strong>intensivo em capital</strong> × <strong>intensivo em trabalho</strong>.
+      </p>
+      <ul class="clean" style="margin-bottom:0">
+        <li><strong>Intensivo em capital:</strong> substitui gente por máquina e insumo.
+          É o agronegócio: alta produtividade, <em>baixa</em> empregabilidade.</li>
+        <li><strong>Intensivo em trabalho:</strong> concentra muitas pessoas na mesma área.
+          É a <em>jardinagem</em> asiática: alta produtividade por hectare com pouquíssima máquina.</li>
+      </ul>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 2 ============================ -->
+  <section class="mod" id="m2">
+    <div class="mod-head">
+      <span class="num">Módulo 02 — Base natural</span>
+      <h2>O potencial agropecuário brasileiro</h2>
+      <p class="sub">Por que o Brasil virou uma potência agrícola: quatro vantagens naturais e históricas, e o que a produção exige para funcionar.</p>
+    </div>
+
+    <h3>2.1 Os quatro pilares do potencial</h3>
+    <div class="grid g4">
+      <div class="tile accent-t"><span class="cap">01</span><h4>Solos férteis disponíveis</h4><p class="small">Não só férteis por natureza — também <em>corrigíveis</em>, como se verá no caso do Cerrado.</p></div>
+      <div class="tile accent-c"><span class="cap">02</span><h4>Clima favorável</h4><p class="small">Predomínio tropical, calor o ano todo e chuvas abundantes na maior parte do território.</p></div>
+      <div class="tile accent-l"><span class="cap">03</span><h4>Tradição agrícola</h4><p class="small">Quase cinco séculos de economia organizada em torno do campo, com técnica acumulada.</p></div>
+      <div class="tile accent-a"><span class="cap">04</span><h4>Ricas reservas hídricas</h4><p class="small">Água superficial e subterrânea (Aquífero Guarani) para irrigação em larga escala.</p></div>
+    </div>
+
+    <h3>2.2 O que o Brasil exporta</h3>
+    <p>A lista da aula, que vale decorar porque reaparece no módulo de comércio global:</p>
+    <p>
+      <span class="pill t">Soja</span><span class="pill t">Café</span><span class="pill t">Milho</span>
+      <span class="pill t">Derivados de cana</span><span class="pill">Carne bovina</span>
+      <span class="pill">Carne suína</span><span class="pill">Aves</span>
+    </p>
+
+    <h3>2.3 Os três modelos agrícolas do país (visão geral)</h3>
+    <div class="flow">
+      <div class="step"><span class="n">Modelo 1</span><strong>Agricultura de subsistência</strong><span class="d">Sertão amazônico e nordestino. Produção para o próprio consumo.</span></div>
+      <div class="step"><span class="n">Modelo 2</span><strong>Agricultura familiar</strong><span class="d">Pequenas e médias propriedades do Sul, Sudeste, Nordeste e Centro-Oeste.</span></div>
+      <div class="step"><span class="n">Modelo 3</span><strong>Agronegócio</strong><span class="d">Grande latifúndio e médias propriedades exportadoras no Sudeste, Sul e Centro-Oeste.</span></div>
+    </div>
+    <p class="small">Esses três modelos serão dissecados no <a href="#m7">Módulo 07</a>. Guarde por enquanto a geografia de cada um — a banca ama pedir a localização.</p>
+
+    <h3>2.4 Do que depende a produção agrícola</h3>
+<div class="schema">
+  A produção agrícola depende de:
+
+  <b>1. CLIMA</b>  ──► amenos, com <i>regularidade de chuvas</i>
+                    (o problema não é falta de chuva, é IRREGULARIDADE)
+
+  <b>2. SOLOS FÉRTEIS</b> ──► fertilidade = <i>ÁGUA</i> + <i>SAIS MINERAIS</i> + <i>MATÉRIA ORGÂNICA (HÚMUS)</i>
+                            └── decore essa tríade: cai como definição
+</div>
+
+    <h3>2.5 Os solos mais férteis do Brasil</h3>
+    <div class="tbl-wrap">
+      <table>
+        <caption>Solos férteis citados na aula — origem, localização e uso</caption>
+        <thead>
+          <tr><th>Solo</th><th>Origem</th><th>Onde ocorre</th><th>Cultura associada</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rowlab">Massapê</td>
+            <td>Decomposição de <strong>rochas calcárias</strong> (com argila)</td>
+            <td>Nordeste — Zona da Mata / Recôncavo</td>
+            <td class="hl">Cana-de-açúcar (desde o período colonial)</td>
+          </tr>
+          <tr>
+            <td class="rowlab">Terra roxa</td>
+            <td>Decomposição de <strong>rochas vulcânicas</strong> (basalto)</td>
+            <td>Oeste de SP, PR, SC e RS</td>
+            <td class="hl">Café e, depois, soja</td>
+          </tr>
+          <tr>
+            <td class="rowlab">Solo de várzea</td>
+            <td>Deposição fluvial (aluvião)</td>
+            <td>Planícies e margens de rios</td>
+            <td class="hl">Rico em água e húmus — arroz, hortaliças</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p>
+        A <strong>terra roxa</strong> vem do basalto derramado na Formação Serra Geral (vulcanismo
+        de fissura do Mesozoico, associado à separação América do Sul–África). Por isso ela aparece
+        justamente na faixa Oeste de SP → Norte do PR → planalto meridional. E o nome não vem da cor
+        “roxa” em português: vem do italiano <em>rosso</em> (vermelho), dito pelos imigrantes.
+        É uma pergunta de curiosidade que já apareceu em prova.
+      </p>
+      <p style="margin-bottom:0">
+        O <strong>massapê</strong> é argiloso, escuro e retém muita água — perfeito para a cana,
+        e é a razão física de a plantation açucareira ter se fixado exatamente na Zona da Mata
+        nordestina, e não em qualquer ponto do litoral.
+      </p>
+    </div>
+
+    <h3>2.6 Classificação pela profundidade</h3>
+    <div class="versus">
+      <div class="side a">
+        <h4>Latossolo</h4>
+        <ul class="clean">
+          <li>Solos <strong>profundos</strong></li>
+          <li>Áreas <strong>úmidas</strong></li>
+          <li>Muito intemperizados (rocha bastante decomposta)</li>
+          <li>Dominante no Cerrado e em boa parte do país</li>
+        </ul>
+      </div>
+      <div class="mid">×</div>
+      <div class="side b">
+        <h4>Litossolo</h4>
+        <ul class="clean">
+          <li>Solos <strong>rasos</strong></li>
+          <li>Áreas <strong>secas</strong></li>
+          <li>Rocha próxima da superfície, pouco alterada</li>
+          <li>Típico da <strong>caatinga nordestina</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box trap">
+      <span class="tag">Ponto de atenção</span>
+      <p style="margin-bottom:0">
+        <strong>Profundo ≠ fértil.</strong> O latossolo é profundo <em>porque</em> foi muito lavado
+        pela chuva ao longo do tempo — e justamente por isso costuma ser <strong>ácido e pobre em
+        nutrientes</strong>. Foi preciso corrigi-lo quimicamente (calagem) para que o Cerrado virasse
+        celeiro. Guarde essa ponte: ela é a chave do Módulo 08 (soja).
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 3 ============================ -->
+  <section class="mod" id="m3">
+    <div class="mod-head">
+      <span class="num">Módulo 03 — Pedologia aplicada</span>
+      <h2>O solo: perfil, formação e os quatro problemas brasileiros</h2>
+      <p class="sub">Tema com altíssima incidência em FUVEST, Unesp e ENEM, quase sempre associado a desmatamento ou a manejo agrícola.</p>
+    </div>
+
+    <h3>3.1 O perfil do solo (horizontes)</h3>
+    <p>
+      O slide traz o desenho clássico do perfil. Solo é <strong>rocha decomposta + matéria orgânica</strong>,
+      organizado em camadas chamadas <strong>horizontes</strong>, de cima para baixo:
+    </p>
+
+<figure>
+<svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Perfil do solo com horizontes O, A, B, C e rocha-mãe">
+  <defs>
+    <style>
+      .h{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;fill:#241F1A}
+      .d{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:12.5px;fill:#5B5148}
+      .dt{font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:12.5px;font-weight:700;fill:#2F2B26}
+    </style>
+  </defs>
+  <!-- vegetação -->
+  <rect x="20" y="18" width="230" height="16" fill="#4C6B3C"/>
+  <text class="d" x="258" y="30" font-style="italic">vegetação / serapilheira</text>
+
+  <rect x="20" y="34" width="230" height="26" fill="#3A2E1E"/>
+  <text class="h" x="262" y="52">O</text>
+  <text class="dt" x="290" y="52">Horizonte orgânico</text>
+  <text class="d" x="290" y="68">folhas e restos em decomposição — é o húmus, a camada mais frágil</text>
+
+  <rect x="20" y="60" width="230" height="52" fill="#5C4630"/>
+  <text class="h" x="262" y="92">A</text>
+  <text class="dt" x="290" y="92">Horizonte A — mineral + húmus</text>
+  <text class="d" x="290" y="108">onde estão as raízes e a fertilidade; é o horizonte que a erosão leva embora</text>
+
+  <rect x="20" y="112" width="230" height="66" fill="#A3402C"/>
+  <text class="h" x="262" y="150">B</text>
+  <text class="dt" x="290" y="150">Horizonte B — de acumulação</text>
+  <text class="d" x="290" y="166">recebe o que a água lavou de cima (argilas, óxidos de ferro e alumínio)</text>
+
+  <rect x="20" y="178" width="230" height="60" fill="#9C7B52"/>
+  <text class="h" x="262" y="212">C</text>
+  <text class="dt" x="290" y="212">Horizonte C — rocha alterada</text>
+  <text class="d" x="290" y="228">fragmentos da rocha em decomposição (saprolito)</text>
+
+  <rect x="20" y="238" width="230" height="62" fill="#8C8C8C"/>
+  <circle cx="60" cy="262" r="13" fill="#A8A8A8"/><circle cx="105" cy="278" r="16" fill="#B4B4B4"/>
+  <circle cx="160" cy="258" r="14" fill="#A0A0A0"/><circle cx="210" cy="280" r="12" fill="#B0B0B0"/>
+  <text class="h" x="262" y="272">R</text>
+  <text class="dt" x="290" y="272">ROCHA-MÃE</text>
+  <text class="d" x="290" y="288">a rocha original, ainda intacta — dá origem a tudo acima</text>
+
+  <!-- seta de intemperismo -->
+  <path d="M 8 34 L 8 300" stroke="#877B6E" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text class="d" x="-160" y="12" transform="rotate(-90)" style="font-size:11px">intemperismo →  formação do solo (pedogênese)</text>
+</svg>
+<figcaption>
+  Perfil do solo, reconstruído a partir do esquema do slide. Chave de leitura: quanto mais fundo,
+  mais próximo da rocha e menos matéria orgânica — a fertilidade se concentra nos horizontes O e A,
+  que são exatamente os mais expostos à erosão.
+</figcaption>
+</figure>
+
+    <h3>3.2 Os quatro problemas que afetam os solos no Brasil</h3>
+    <p>Esta é a lista literal da aula. Estude cada um por <em>causa → processo → resultado</em>:</p>
+
+    <div class="grid g2">
+      <div class="tile accent-a">
+        <span class="cap">Problema 01</span>
+        <h4>Lixiviação</h4>
+        <p class="small">
+          <strong>Lavagem do solo</strong> pelas chuvas fortes em <strong>áreas desmatadas</strong>.
+          A água infiltra e carrega os nutrientes das camadas superiores para as
+          <strong>partes mais profundas</strong>, onde as raízes não alcançam.
+        </p>
+        <p class="small" style="margin-bottom:0"><em class="t">Resultado:</em> empobrecimento químico. O solo continua lá — mas sem nutriente.</p>
+      </div>
+      <div class="tile accent-t">
+        <span class="cap">Problema 02</span>
+        <h4>Laterização</h4>
+        <p class="small">
+          Formação de <strong>lateritas</strong> — placas de solo endurecido — pela concentração de
+          <strong>hidróxidos de ferro e alumínio</strong> que ficaram para trás quando os demais
+          nutrientes foram lixiviados.
+        </p>
+        <p class="small" style="margin-bottom:0"><em class="t">Resultado:</em> solo duro, avermelhado, impermeável, hostil à raiz.</p>
+      </div>
+      <div class="tile accent-c">
+        <span class="cap">Problema 03</span>
+        <h4>Erosão</h4>
+        <p class="small">
+          <strong>Destruição física do solo</strong> causada pela alta quantidade de água
+          (superficial <em>e</em> subterrânea) somada ao <strong>uso intenso na agricultura</strong>
+          — que provoca perda de matéria orgânica e, com ela, menor fixação das partículas.
+        </p>
+        <p class="small" style="margin-bottom:0"><em class="t">Resultado:</em> o solo é levado embora. Foto do slide: uma voçoroca.</p>
+      </div>
+      <div class="tile accent-l">
+        <span class="cap">Problema 04</span>
+        <h4>Arenização</h4>
+        <p class="small">
+          Formação de depósitos de areia (<strong>areais</strong>) resultantes da lixiviação
+          reiterada em áreas de <strong>rochas areníticas</strong>.
+        </p>
+        <p class="small mono" style="margin-bottom:0">
+          chuvas intensas + uso reiterado = ARENIZAÇÃO
+        </p>
+      </div>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p>A erosão hídrica tem uma <strong>escala de gravidade</strong> que as bancas cobram com foto:</p>
+<div class="schema" style="margin:.8rem 0 .9rem">
+ <b>EROSÃO LAMINAR</b>  ──►  <b>RAVINA</b>  ──►  <b>VOÇOROCA</b>
+ (lençol, retira a       (sulco fundo,      (atinge o lençol freático;
+  camada superficial      concentra o        colapsa barrancos; é a foto
+  de modo quase           escoamento)        do slide, no meio do pasto)
+  imperceptível)
+</div>
+      <p style="margin-bottom:0">
+        Note o detalhe que a aula destaca e quase ninguém percebe: a erosão também é causada por
+        <strong>água subterrânea</strong>. Quando o lençol freático encontra o vazio de uma ravina,
+        ele solapa o barranco por dentro (<em>piping</em>) — por isso a voçoroca cresce de baixo
+        para cima e é tão difícil de estancar.
+      </p>
+    </div>
+
+    <div class="box trap">
+      <span class="tag">A pegadinha nº 1 do tema — leia duas vezes</span>
+      <div class="versus" style="margin:.9rem 0 0">
+        <div class="side a" style="background:#F7F2E8">
+          <h4>Arenização</h4>
+          <ul class="clean">
+            <li>Ocorre em ambiente <strong>ÚMIDO</strong></li>
+            <li>Exige <strong>rocha arenítica</strong> na base</li>
+            <li>Chuvas intensas lavam e deixam só a areia</li>
+            <li>Caso brasileiro: <strong>Sudoeste do RS</strong> (Alegrete, São Francisco de Assis, Quaraí)</li>
+            <li>É um processo <em>localizado</em> e reversível com manejo</li>
+          </ul>
+        </div>
+        <div class="mid">≠</div>
+        <div class="side b" style="background:#F7F2E8">
+          <h4>Desertificação</h4>
+          <ul class="clean">
+            <li>Ocorre em ambiente <strong>SECO / semiárido</strong></li>
+            <li>Resulta do <strong>uso reiterado</strong> em ambiente frágil</li>
+            <li>Sobrepastoreio, desmatamento da caatinga, irrigação mal feita</li>
+            <li>Casos: <strong>Gilbués (PI), Irauçuba (CE), Cabrobó (PE), Seridó (RN/PB)</strong></li>
+            <li>Perda de produtividade biológica do ecossistema</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small" style="margin:.9rem 0 0">
+        Frase que resolve qualquer questão: <strong>a arenização é um processo de clima úmido sobre
+        arenito; a desertificação é um processo de clima seco sobre solo degradado.</strong>
+        Trocar os dois é o erro mais comum do país nesse conteúdo.
+      </p>
+    </div>
+
+    <div class="box prova">
+      <span class="tag">Como isso cai</span>
+      <p style="margin-bottom:0">
+        O enunciado típico traz uma <strong>foto de areal no Rio Grande do Sul</strong> e pergunta o
+        processo — e as alternativas incluem “desertificação”. Ou traz uma foto de
+        <strong>voçoroca</strong> e pede a causa: a resposta correta liga
+        <em>remoção da cobertura vegetal → menor infiltração → maior escoamento superficial →
+        concentração do fluxo → erosão acelerada</em>. Sempre articule vegetação, água e uso do solo.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 4 ============================ -->
+  <section class="mod" id="m4">
+    <div class="mod-head">
+      <span class="num">Módulo 04 — Questão agrária</span>
+      <h2>Estrutura fundiária: a desigualdade que vem da colônia</h2>
+      <p class="sub">O módulo mais “dissertativo” da matéria. Aqui a Geografia encosta na História e na Sociologia — e é exatamente aí que Unicamp e FUVEST cobram.</p>
+    </div>
+
+    <h3>4.1 Definição</h3>
+    <div class="box key">
+      <span class="tag">Definição da aula</span>
+      <p style="margin-bottom:0">
+        <strong>Estrutura fundiária</strong> é o modo de <strong>organização e distribuição das
+        terras</strong> num determinado país. Terras bem distribuídas criam a tendência de melhor
+        distribuição da renda. A estrutura fundiária no Brasil foi, <strong>desde suas origens,
+        injusta e desigual</strong>.
+      </p>
+    </div>
+
+    <h3>4.2 A explicação de Caio Prado Júnior</h3>
+    <p>
+      O slide cita diretamente <strong>Prado Júnior (1987)</strong>, e vale entender o argumento,
+      não só decorá-lo. Ele observa que o acentuado grau de concentração fundiária no Brasil
+      <strong>resulta da natureza da economia constituída com a colonização</strong> e a ocupação
+      progressiva do território — economia baseada na <strong>grande propriedade</strong> e no
+      estabelecimento de <strong>atividades mercantis</strong>. A colônia deveria cumprir o papel de
+      fornecer, <strong>em larga escala</strong>, produtos primários aos mercados europeus.
+    </p>
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p style="margin-bottom:0">
+        Esse é o conceito de <strong>“sentido da colonização”</strong>, de Caio Prado Jr. em
+        <em>Formação do Brasil Contemporâneo</em>: o Brasil não foi colonizado para ser povoado, e sim
+        para <strong>produzir para fora</strong>. Se o objetivo é exportar em larga escala,
+        a unidade produtiva precisa ser grande, monocultora e voltada ao mercado externo. A
+        concentração de terras, portanto, não é um “desvio” da nossa formação — <em>é</em> a nossa
+        formação. Escrever essa frase numa dissertativa de Unicamp vale ponto.
+      </p>
+    </div>
+
+    <h3>4.3 Causas da concentração fundiária</h3>
+    <ul class="clean">
+      <li><strong>Ocupação colonial baseada no latifúndio</strong> — regida por um modelo de
+        <em>exploração e domínio</em>, e não de povoamento.</li>
+      <li><strong>Vínculo com a Coroa portuguesa:</strong> alguns proprietários eram os únicos
+        detentores legítimos de terra.</li>
+      <li><strong>Trabalho escravo:</strong> impede a aquisição de terras por parte do trabalhador
+        rural — quem trabalha não acumula, e quem não acumula não compra.</li>
+      <li><strong>Globalização no campo:</strong> favorece a compra de terras por grandes empresas
+        estrangeiras, reconcentrando a propriedade no presente.</li>
+    </ul>
+
+    <h3>4.4 Consequências</h3>
+    <div class="grid g3">
+      <div class="tile accent-t"><h4>Concentração de renda</h4><p class="small" style="margin-bottom:0">Quem concentra o meio de produção concentra o resultado dele.</p></div>
+      <div class="tile accent-t"><h4>Sociedades mais desiguais</h4><p class="small" style="margin-bottom:0">A desigualdade fundiária se converte em desigualdade social duradoura.</p></div>
+      <div class="tile accent-t"><h4>Poder político local</h4><p class="small" style="margin-bottom:0">Territórios sob domínio de grandes proprietários, que detêm o poder político da região.</p></div>
+    </div>
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p style="margin-bottom:0">
+        Essa terceira consequência tem nome na História do Brasil: <strong>coronelismo</strong> —
+        e desdobramentos como o “voto de cabresto” e a política dos governadores na República Velha.
+        A propriedade da terra funcionava (e em muitas regiões ainda funciona) como fonte direta de
+        <strong>poder político</strong>, não apenas econômico.
+      </p>
+    </div>
+
+    <h3>4.5 Classificação das propriedades por tamanho</h3>
+    <p>A aula usa o hectare como unidade. Fixe primeiro a conversão, que já caiu como pegadinha:</p>
+    <div class="box warn">
+      <span class="tag">Unidade</span>
+      <p style="margin-bottom:0" class="mono">
+        1 hectare (ha) = 10.000 m² = um quadrado de 100 m × 100 m ≈ 1 campo de futebol e meio
+      </p>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>Classificação das propriedades rurais (critério da aula)</caption>
+        <thead><tr><th>Categoria</th><th class="num">Área</th><th>Observação</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlab">Minifúndio</td><td class="num">0 a 10 ha</td><td>Muitas vezes abaixo do mínimo para sustentar a família</td></tr>
+          <tr><td class="rowlab">Pequena propriedade</td><td class="num">10 a 100 ha</td><td>Base típica da agricultura familiar</td></tr>
+          <tr><td class="rowlab">Média propriedade</td><td class="num">100 a 500 ha</td><td>Pode ser familiar capitalizada ou já empresarial</td></tr>
+          <tr><td class="rowlab">Grande propriedade</td><td class="num">500 a 2.000 ha</td><td>Domínio do agronegócio</td></tr>
+          <tr><td class="rowlab hl">Latifúndio</td><td class="num">mais de 2.000 ha</td><td>O topo da pirâmide fundiária</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p>
+        Juridicamente, o Brasil não classifica só por hectares: usa o <strong>módulo fiscal</strong>,
+        uma unidade que <em>varia por município</em> (de 5 a 110 ha) conforme o tipo de exploração e a
+        renda que a área pode gerar. Pelo Estatuto da Terra (1964) e pela Lei 8.629/93:
+      </p>
+      <ul class="clean" style="margin-bottom:.6rem">
+        <li><strong>Pequena propriedade:</strong> 1 a 4 módulos fiscais</li>
+        <li><strong>Média:</strong> 4 a 15 módulos fiscais</li>
+        <li><strong>Grande:</strong> acima de 15 módulos fiscais</li>
+      </ul>
+      <p style="margin-bottom:0">
+        Por que isso existe? Porque 50 ha no Oeste do Paraná e 50 ha no sertão de Pernambuco
+        <em>não são a mesma coisa</em>. O módulo fiscal tenta medir a terra pela sua
+        <strong>capacidade produtiva</strong>, não pela régua.
+      </p>
+    </div>
+
+    <h3>4.6 Os números: a estrutura fundiária em uma tabela</h3>
+    <p>Esta é a tabela do slide (INCRA, 2009). Não decore os números — <strong>aprenda a lê-los</strong>.</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>Estrutura fundiária — Brasil, 2009 (fonte citada no slide: INCRA, 2009)</caption>
+        <thead>
+          <tr>
+            <th rowspan="2">Estratos de área (ha)</th>
+            <th colspan="2" class="num">Imóveis</th>
+            <th colspan="3" class="num">Área total</th>
+          </tr>
+          <tr>
+            <th class="num">Número</th><th class="num">%</th>
+            <th class="num">Em ha</th><th class="num">%</th><th class="num">Área média (ha)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="rowlab">Até 10</td><td class="num">1.744.540</td><td class="num hl">33,7</td><td class="num">8.215.337</td><td class="num hl">1,4</td><td class="num">4,7</td></tr>
+          <tr><td class="rowlab">De 10 a 25</td><td class="num">1.316.237</td><td class="num">25,4</td><td class="num">21.345.232</td><td class="num">3,7</td><td class="num">16,2</td></tr>
+          <tr><td class="rowlab">De 25 a 50</td><td class="num">814.138</td><td class="num">15,7</td><td class="num">28.563.707</td><td class="num">5,0</td><td class="num">35,1</td></tr>
+          <tr><td class="rowlab">De 50 a 100</td><td class="num">578.783</td><td class="num">11,2</td><td class="num">40.096.597</td><td class="num">7,0</td><td class="num">69,3</td></tr>
+          <tr><td class="rowlab">De 100 a 500</td><td class="num">563.346</td><td class="num">10,9</td><td class="num">116.156.530</td><td class="num">20,3</td><td class="num">206,2</td></tr>
+          <tr><td class="rowlab">De 500 a 1.000</td><td class="num">85.305</td><td class="num">1,6</td><td class="num">59.299.370</td><td class="num">10,4</td><td class="num">695,1</td></tr>
+          <tr><td class="rowlab">De 1.000 a 2.000</td><td class="num">40.046</td><td class="num">0,8</td><td class="num">55.269.002</td><td class="num">9,7</td><td class="num">1.380,1</td></tr>
+          <tr><td class="rowlab">Mais de 2.000</td><td class="num">39.250</td><td class="num hl">0,8</td><td class="num">242.795.145</td><td class="num hl">42,5</td><td class="num">6.185,9</td></tr>
+          <tr class="total"><td>Total</td><td class="num">5.181.645</td><td class="num">100</td><td class="num">571.740.919</td><td class="num">100</td><td class="num">110,3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box key">
+      <span class="tag">Como ler essa tabela em 20 segundos</span>
+      <ul class="clean" style="margin-bottom:0">
+        <li>Compare sempre <strong>a coluna “% de imóveis” com a coluna “% de área”</strong>. É aí que a desigualdade aparece.</li>
+        <li><strong>33,7%</strong> dos imóveis (até 10 ha) ocupam apenas <strong>1,4%</strong> da área.</li>
+        <li><strong>0,8%</strong> dos imóveis (mais de 2.000 ha) ocupam <strong>42,5%</strong> da área.</li>
+        <li>Some as três primeiras faixas: <strong>74,8%</strong> dos imóveis ocupam <strong>10,1%</strong> das terras.</li>
+        <li>Área média nacional: <strong>110,3 ha</strong> — mas a média do último estrato é <strong>6.185,9 ha</strong>, ou seja, <strong>56 vezes</strong> a média nacional.</li>
+      </ul>
+    </div>
+
+    <h3>4.7 A mesma desigualdade, em outra forma</h3>
+    <p>O segundo gráfico do slide reparte o território brasileiro (em milhões de hectares):</p>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>Repartição das terras brasileiras — em milhões de hectares (gráfico do slide)</caption>
+        <thead><tr><th>Categoria</th><th class="num">Milhões de ha</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlab">Pequenos e médios produtores</td><td class="num hl">220</td></tr>
+          <tr><td class="rowlab">Latifúndio</td><td class="num hl">200</td></tr>
+          <tr><td class="rowlab">Terras não tituladas</td><td class="num">170</td></tr>
+          <tr><td class="rowlab">Territórios indígenas</td><td class="num">128,5</td></tr>
+          <tr><td class="rowlab">Áreas de preservação ambiental</td><td class="num">101</td></tr>
+          <tr><td class="rowlab">Águas, áreas urbanas e estradas</td><td class="num">29,5</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box warn">
+      <span class="tag">A nota de rodapé do gráfico — decore essa</span>
+      <p style="margin-bottom:0">
+        <strong>99% das propriedades</strong> (aproximadamente 6 milhões) ocupam <strong>52%</strong>
+        das terras; <strong>1% das propriedades</strong> (aproximadamente 55 mil) ocupa
+        <strong>48%</strong> das terras. É a síntese mais citável de toda a estrutura fundiária brasileira.
+      </p>
+    </div>
+
+    <h3>4.8 E como o país usa esse território?</h3>
+    <p>O slide seguinte traz o gráfico da Embrapa sobre a ocupação das terras no Brasil:</p>
+    <div class="grid g3">
+      <div class="tile accent-l">
+        <span class="stat alt">61%</span><span class="lbl">Vegetação nativa</span>
+        <p class="small" style="margin-top:.8rem; margin-bottom:0">
+          17% em unidades de conservação · 13% em terras indígenas · 20% em terras devolutas,
+          relevos e águas interiores · <strong>11% dentro de propriedades rurais</strong>
+        </p>
+      </div>
+      <div class="tile accent-t">
+        <span class="stat">38,7%</span><span class="lbl">Propriedades rurais</span>
+        <p class="small" style="margin-top:.8rem; margin-bottom:0">
+          <strong>19,7% pastagens</strong> · <strong>8% lavouras e florestas plantadas</strong> ·
+          11% vegetação nativa preservada dentro das propriedades
+        </p>
+      </div>
+      <div class="tile accent-a">
+        <span class="stat" style="color:var(--agua)">11,3%</span><span class="lbl">Outros usos</span>
+        <p class="small" style="margin-top:.8rem; margin-bottom:0">
+          Cidades, macrologística, infraestrutura energética, mineradora e outros.
+        </p>
+      </div>
+    </div>
+    <div class="box prova">
+      <span class="tag">O dado que rende resposta</span>
+      <p style="margin-bottom:0">
+        Compare: <strong>19,7% do território em pastagem</strong> contra <strong>8% em lavouras</strong>.
+        A pecuária ocupa <em>quase 2,5 vezes</em> mais terra que toda a agricultura brasileira somada —
+        e gera muito menos valor por hectare. Esse contraste é a base de qualquer argumento sobre
+        <strong>intensificação da pecuária como alternativa ao desmatamento</strong>: seria possível
+        liberar área para lavoura apenas aumentando a lotação por hectare, sem derrubar nada.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 5 ============================ -->
+  <section class="mod" id="m5">
+    <div class="mod-head">
+      <span class="num">Módulo 05 — Políticas públicas</span>
+      <h2>Reforma agrária</h2>
+      <p class="sub">Curto no slide, decisivo na prova. Entenda o conceito e, sobretudo, a virada de concepção.</p>
+    </div>
+
+    <div class="box key">
+      <span class="tag">Definição da aula</span>
+      <p style="margin-bottom:0">
+        <strong>Reforma agrária</strong> são políticas que buscam <strong>redistribuir a terra rural</strong>
+        no Brasil — em outras palavras, <strong>democratizar o acesso à terra</strong> por parte de
+        pequenos produtores que não têm condição de adquiri-la via mercado.
+      </p>
+    </div>
+
+    <h3>5.1 A “reforma agrária de novo tipo”</h3>
+    <p>
+      O ponto mais importante do slide: a reforma agrária deixou de ser apenas <em>entregar um lote</em>.
+      A concepção atual tem três frentes:
+    </p>
+    <div class="flow">
+      <div class="step"><span class="n">Frente 1</span><strong>Distribuir terras</strong><span class="d">Financiando a aquisição de terras, não apenas desapropriando.</span></div>
+      <div class="step"><span class="n">Frente 2</span><strong>Capacitar o produtor rural</strong><span class="d">Assistência técnica, formação, gestão — terra sem técnica não gera renda.</span></div>
+      <div class="step"><span class="n">Frente 3</span><strong>Financiar equipamentos e insumos</strong><span class="d">Crédito para máquinas, sementes e fertilizantes.</span></div>
+    </div>
+
+    <div class="box trap">
+      <span class="tag">Por que essa mudança existe</span>
+      <p style="margin-bottom:0">
+        Porque a reforma agrária “de tipo antigo” — só distribuir lotes — produzia assentamentos que
+        fracassavam. Sem crédito, sem técnica e sem acesso a mercado, o assentado vendia o lote e
+        voltava à cidade, e a terra se reconcentrava. A lição, que vale como argumento em redação:
+        <strong>acesso à terra é condição necessária, mas não suficiente</strong>.
+      </p>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <h5 style="margin-top:0">Instrumentos e atores</h5>
+      <ul class="clean">
+        <li><strong>INCRA</strong> — autarquia federal responsável pela reforma agrária e pelo cadastro de imóveis rurais.</li>
+        <li><strong>Função social da propriedade</strong> (Constituição de 1988, arts. 184–186): a propriedade rural precisa ser produtiva, respeitar o meio ambiente e as relações de trabalho. Quem não cumpre pode ser <strong>desapropriado por interesse social</strong>, com indenização em <strong>TDA</strong> (Títulos da Dívida Agrária).</li>
+        <li><strong>Terra produtiva não pode ser desapropriada</strong> para fins de reforma agrária — daí a disputa política em torno dos índices de produtividade.</li>
+        <li><strong>MST</strong> (Movimento dos Trabalhadores Rurais Sem Terra, 1984): pressiona por meio de ocupações, que são o gatilho jurídico para vistorias do INCRA.</li>
+        <li><strong>Grilagem</strong>: apropriação ilegal de terras públicas com documentos falsificados — motivo direto dos <strong>170 milhões de hectares “não titulados”</strong> do gráfico anterior.</li>
+      </ul>
+      <p style="margin-bottom:0">
+        <strong>Conflitos no campo</strong> (que a lousa registra): grandes proprietários
+        <em>versus</em> indígenas, MST, posseiros e quilombolas — com os grileiros no meio.
+        A CPT (Comissão Pastoral da Terra) é a fonte tradicional de dados sobre esses conflitos.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 6 ============================ -->
+  <section class="mod" id="m6">
+    <div class="mod-head">
+      <span class="num">Módulo 06 — Linha do tempo</span>
+      <h2>Os períodos históricos da agropecuária brasileira</h2>
+      <p class="sub">Três blocos. Se você souber contar essa história, explica praticamente qualquer transformação do campo brasileiro.</p>
+    </div>
+
+<div class="schema">
+ <b>ATÉ 1940/50</b>  ────────►  <b>1940/50 — 2000</b>  ────────►  <b>2000 EM DIANTE</b>
+ Pilar da economia         Perda de protagonismo      Era do agronegócio
+ <i>agropecuária</i> =            + <u>MODERNIZAÇÃO</u>              exportador
+ matriz econômica          (Revolução Verde)          (cadeias agroindustriais)
+      │                          │                          │
+ plantations               mecanização                consolidação da
+ agric. familiar           insumos industriais        globalização no campo
+ imigrante                 irrigação/fertilização     expansão sobre Cerrado
+ subsistência              ═► ÊXODO RURAL             e Amazônia
+</div>
+
+    <h3>6.1 Até a década de 1940/50 — o pilar da história econômica</h3>
+    <p>A aula divide esse período em três agriculturas simultâneas:</p>
+    <ul class="clean">
+      <li><strong>Agroexportação em sistema de <em>plantation</em></strong>, introduzida ainda no
+        período colonial. Destaque para <strong>cana, café e algodão</strong> (Nordeste e Sudeste).</li>
+      <li><strong>Agricultura comercial familiar</strong>, estruturada a partir da expansão da
+        <strong>imigração</strong> e do crescimento do acesso à terra. Destaque para
+        <strong>fruticultura, horticultura e vinicultura</strong> (Sul e Sudeste).</li>
+      <li><strong>Agricultura rudimentar de subsistência</strong>: policulturas para o autoconsumo.</li>
+    </ul>
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p style="margin-bottom:0">
+        <strong>Plantation</strong> é um sistema, não uma cultura: grande propriedade + monocultura +
+        trabalho em larga escala (escravo, depois assalariado) + produção voltada à
+        <strong>exportação</strong>. Ele existe até hoje, no Brasil e em toda a faixa tropical do
+        planeta (café na Colômbia, cacau na Costa do Marfim, banana na América Central).
+      </p>
+    </div>
+
+    <h3>6.2 De 1940/50 a 2000 — perda de protagonismo e modernização</h3>
+    <p>Duas coisas acontecem ao mesmo tempo, e é fundamental não confundi-las:</p>
+    <div class="versus">
+      <div class="side a">
+        <h4>Perda de protagonismo</h4>
+        <ul class="clean">
+          <li>A agricultura perde a função de <strong>matriz econômica</strong> para a indústria</li>
+          <li>Cai a participação relativa no <strong>PIB</strong> e nos <strong>empregos</strong></li>
+          <li>Entram <strong>empresas multinacionais</strong> no campo</li>
+        </ul>
+      </div>
+      <div class="mid">+</div>
+      <div class="side b">
+        <h4>Modernização técnica</h4>
+        <ul class="clean">
+          <li><strong>Mecanização</strong> da produção</li>
+          <li><strong>Insumos industriais</strong> (fertilizantes, agrotóxicos)</li>
+          <li><strong>Irrigação</strong> e <strong>fertilização</strong></li>
+          <li>Investimentos no campo, inclusive <strong>compra de terra</strong> como ativo</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small">
+      Perder protagonismo <em>relativo</em> não significa encolher: a produção cresceu muito. O que
+      mudou foi o peso da agricultura <em>dentro</em> de uma economia que se industrializou.
+    </p>
+
+    <h4>As consequências (a lista da aula)</h4>
+    <ul class="clean">
+      <li>Surgimento da <strong>agricultura comercial altamente competitiva</strong> — o agronegócio.</li>
+      <li><strong>Valorização da terra</strong> e consequente <strong>expulsão de camponeses</strong>.</li>
+      <li>Mão de obra tradicional <strong>substituída parcialmente pela mecanização</strong> ou por
+        trabalhadores mais qualificados.</li>
+      <li><strong>Êxodo rural</strong> e <strong>urbanização desenfreada</strong>.</li>
+    </ul>
+
+    <div class="box key">
+      <span class="tag">A cadeia causal que a banca quer ver</span>
+<div class="schema" style="margin:.7rem 0 0">
+ <b>MODERNIZAÇÃO TÉCNICA</b>
+        │
+        ├──► máquina substitui trabalhador ──┐
+        ├──► terra se valoriza ──────────────┤
+        └──► pequeno produtor não financia ──┘
+                                             ▼
+                                     <u>EXPULSÃO DO CAMPO</u>
+                                             │
+                                             ▼
+                                      <b>ÊXODO RURAL</b>
+                                             │
+                                             ▼
+                    <i>urbanização acelerada, periferização, favelização</i>
+</div>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão — Revolução Verde</span>
+      <p>
+        A lousa nomeia o processo: <strong>Revolução Verde</strong>, a partir dos anos 1960.
+        Pacote técnico difundido mundialmente após a Segunda Guerra, com quatro pilares:
+        <strong>sementes de alto rendimento</strong>, <strong>fertilizantes químicos</strong>,
+        <strong>agrotóxicos</strong> e <strong>mecanização/irrigação</strong>.
+        Seu grande nome foi o agrônomo <strong>Norman Borlaug</strong> (Nobel da Paz de 1970),
+        com resultados espetaculares no México e na Índia.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>As críticas — que caem mais que os elogios:</strong> aumento da dependência de
+        insumos comprados de poucas corporações; contaminação de solos, águas e trabalhadores;
+        perda de <strong>agrobiodiversidade</strong> (poucas variedades dominam); e, no Brasil,
+        <strong>modernização conservadora</strong> — modernizou-se a técnica <em>sem</em> alterar a
+        estrutura fundiária. O resultado foi mais produção com mais concentração.
+      </p>
+    </div>
+
+    <div class="box trap">
+      <span class="tag">Termo de ouro para dissertativas</span>
+      <p style="margin-bottom:0">
+        <strong>“Modernização conservadora”</strong> (ou “modernização dolorosa”, na expressão de
+        José Graziano da Silva): a chave para responder qualquer questão sobre por que o Brasil se
+        tornou gigante agrícola e continuou desigual. Modernizou-se o <em>como se produz</em>, jamais
+        o <em>quem é dono</em>.
+      </p>
+    </div>
+
+    <h3>6.3 De 2000 em diante — a era do agronegócio exportador</h3>
+    <ul class="clean">
+      <li><strong>Consolidação da globalização no campo:</strong> atuação de corporações na produção
+        de <em>insumos e sementes</em>; vínculo direto com mercados globais.</li>
+      <li><strong>Cadeias agroindustriais de valor</strong> que vinculam:
+        <span class="mono">FAZENDA → INDÚSTRIA → UNIVERSIDADE</span> (pesquisa e desenvolvimento).</li>
+      <li><strong>Expansão das frentes agropecuárias</strong> sobre os biomas do
+        <strong>Cerrado</strong> e da <strong>Amazônia</strong>.</li>
+      <li><strong>Acirramento dos conflitos no campo.</strong></li>
+    </ul>
+
+    <h4>O espaço rural atual, em três grandes sistemas</h4>
+    <div class="grid g3">
+      <div class="tile accent-t">
+        <span class="cap">Sistema 1</span><h4>Espaços modernos</h4>
+        <p class="small" style="margin-bottom:0">Integrados a complexos agroindustriais, com médio a alto capital investido, maior tecnologia e produtividade.</p>
+      </div>
+      <div class="tile accent-l">
+        <span class="cap">Sistema 2</span><h4>Espaços rudimentares</h4>
+        <p class="small" style="margin-bottom:0">Produção voltada ao autoconsumo e <strong>não integrada</strong> aos circuitos comerciais.</p>
+      </div>
+      <div class="tile accent-c">
+        <span class="cap">Sistema 3</span><h4>Frentes pioneiras</h4>
+        <p class="small" style="margin-bottom:0">Áreas recém-incorporadas pela expansão de propriedades e pelo <strong>desmatamento</strong>.</p>
+      </div>
+    </div>
+    <div class="box comp">
+      <span class="tag">Complemento — a distinção que vale ponto</span>
+      <p style="margin-bottom:0">
+        <strong>Frente de expansão</strong> × <strong>frente pioneira</strong>: a primeira é
+        a ocupação por posseiros e camponeses, sem regularização e voltada à subsistência; a segunda
+        é a incorporação <strong>capitalista</strong> do território — vem com estrada, cartório,
+        banco, silo e mercado de terras. Na Amazônia as duas convivem e colidem, e daí nascem os
+        conflitos entre posseiros, grileiros e grandes proprietários registrados na lousa.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 7 ============================ -->
+  <section class="mod" id="m7">
+    <div class="mod-head">
+      <span class="num">Módulo 07 — Tipologia</span>
+      <h2>Os modelos agrícolas brasileiros</h2>
+      <p class="sub">O coração da matéria. Toda a lousa converge para cá, e a comparação familiar × patronal é o item mais cobrado do conteúdo inteiro.</p>
+    </div>
+
+    <h3>7.1 A árvore completa dos modelos</h3>
+<div class="schema" role="img" aria-label="Árvore de classificação dos modelos agrícolas">
+ <b>MODELOS AGRÍCOLAS</b>
+ │
+ ├─► <b>AGROPECUÁRIA TRADICIONAL</b> ──► <u>baixa produtividade</u>
+ │        │                         └─► <u>autoconsumo (sustento)</u>
+ │        │
+ │        ├─► <i>SUBSISTÊNCIA</i>
+ │        │      └─ pequenas propriedades familiares, rudimentar
+ │        │
+ │        └─► <i>JARDINAGEM</i>
+ │               └─ pequenas propriedades, ALTO nº de trabalhadores,
+ │                  métodos manuais
+ │
+ └─► <b>AGROPECUÁRIA MODERNA</b> ──► <u>maior produtividade</u>
+          │                       └─► <u>voltada ao mercado (comercial)</u>
+          │
+          ├─► <i>FAMILIAR</i>    ~80% das propriedades
+          │
+          └─► <i>PATRONAL</i>    ~15% das propriedades
+              (grande agronegócio)
+</div>
+
+    <h3>7.2 Agropecuária tradicional</h3>
+    <div class="grid g2">
+      <div class="tile accent-l">
+        <h4>Agricultura de subsistência</h4>
+        <ul class="clean" style="margin-bottom:0">
+          <li>Não está inserida numa <strong>lógica competitiva de mercado</strong></li>
+          <li>Produção voltada ao <strong>autoconsumo</strong></li>
+          <li>Pode ser em regime <strong>familiar ou coletivo (comunitário)</strong></li>
+          <li>Pequenas propriedades, técnica <strong>rudimentar</strong></li>
+          <li>No Brasil: sertão amazônico e nordestino</li>
+        </ul>
+      </div>
+      <div class="tile accent-c">
+        <h4>Jardinagem</h4>
+        <ul class="clean" style="margin-bottom:0">
+          <li>Pequenas propriedades</li>
+          <li><strong>Alto número de trabalhadores</strong> por área</li>
+          <li><strong>Métodos manuais</strong></li>
+          <li>Muito trabalho, pouquíssima máquina</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão — e uma pegadinha temível</span>
+      <p>
+        A <strong>jardinagem</strong> é o sistema clássico da <strong>Ásia das monções</strong>
+        (China, Índia, Vietnã, Indonésia): rizicultura irrigada, terraços nas encostas, uso intensivo
+        de mão de obra familiar, muitas vezes com <em>duas ou três colheitas por ano</em> no mesmo
+        terreno.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>A armadilha:</strong> a jardinagem é <em>tradicional</em> e ao mesmo tempo tem
+        <strong>altíssima produtividade por hectare</strong> — porque é intensiva em
+        <em>trabalho</em>, não em capital. Ou seja: “tradicional” não implica automaticamente
+        “pouco produtivo por área”. Implica pouco capital e pouca máquina.
+      </p>
+    </div>
+
+    <h3>7.3 Agropecuária moderna: comercial por definição</h3>
+    <div class="box key">
+      <span class="tag">Definição da aula</span>
+      <p style="margin-bottom:0">
+        <strong>Agricultura comercial:</strong> possui motivação competitiva, produção voltada
+        prioritariamente para <strong>venda</strong>, com busca pelo aumento da
+        <strong>produtividade geral da propriedade</strong> — “produzir mais em menos espaço”.
+        No Brasil, ela se realiza em duas formas muito distintas: a <strong>familiar</strong> e a
+        <strong>patronal</strong>.
+      </p>
+    </div>
+
+    <h3>7.4 Agricultura familiar</h3>
+    <ul class="clean">
+      <li><strong>Tradicional na origem:</strong> remonta à ocupação imigrante do século XIX.</li>
+      <li><strong>Pequenas e médias propriedades</strong> de origem familiar.</li>
+      <li>Produção voltada ao <strong>mercado interno</strong>, prevalecendo culturas
+        <strong>ALIMENTARES</strong>.</li>
+      <li><strong>Baixo ou médio nível de investimento</strong> (capitalização) → menor tecnologia →
+        menor produtividade → menor competitividade.</li>
+      <li><strong>Alta empregabilidade</strong> e <strong>menor uso de insumos químicos</strong>.</li>
+      <li><strong>Organizam-se em cooperativas</strong> (união de produtores). Objetivo:
+        <strong>ganhar competitividade</strong>.</li>
+      <li><strong>Depende de incentivos do governo</strong> — programa citado na lousa:
+        <strong>PRONAF</strong>.</li>
+      <li>Cerca de <strong>80% das propriedades</strong>. Predomina no interior do <strong>Sul</strong>,
+        no <strong>Sudeste</strong>, em <strong>Goiás</strong> e no <strong>Agreste nordestino</strong>.</li>
+    </ul>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p>
+        <strong>PRONAF</strong> = Programa Nacional de Fortalecimento da Agricultura Familiar (1995):
+        linha de crédito com juros subsidiados e prazos longos, desenhada para quem não tem garantias
+        para o crédito bancário comum.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Por que a cooperativa importa tanto:</strong> sozinho, o pequeno produtor vende pouco,
+        compra caro e não tem poder de barganha. Reunido, ele <em>ganha escala</em> — compra insumos
+        em conjunto, negocia preço, beneficia o produto e às vezes cria a própria marca. É assim que
+        nasceram gigantes do Sul e do Sudeste. A cooperativa é o instrumento pelo qual a agricultura
+        familiar acessa a competitividade sem virar agronegócio patronal.
+      </p>
+    </div>
+
+    <h3>7.5 Agricultura patronal (empresarial) ou grande agronegócio</h3>
+    <ul class="clean">
+      <li><strong>Moderno:</strong> surge a partir da <strong>Revolução Verde</strong> (década de 1960 em diante).</li>
+      <li><strong>Médias e grandes propriedades</strong> de origem patronal, com clara
+        <strong>hierarquia de gestão</strong> (latifúndios).</li>
+      <li><strong>Monocultura</strong> voltada à <strong>exportação</strong>.</li>
+      <li>Produção voltada ao <strong>mercado externo</strong>, prevalecendo culturas
+        <strong>NÃO ALIMENTARES</strong> — commodities de maior valor no mercado global:
+        <span class="mono">soja, milho, algodão, café, cana</span>.</li>
+      <li><strong>Alto nível de investimento</strong> → maior tecnologia → maior produtividade →
+        maior competitividade. Alta tecnologia significa:
+        <span class="pill t">maquinários</span><span class="pill t">insumos químicos</span><span class="pill t">transgenia</span></li>
+      <li><strong>Alta participação de capitais estrangeiros</strong>, em três frentes:
+        <strong>compra de terras</strong>, <strong>ativos financeiros</strong> e <strong>produção</strong>.</li>
+      <li><strong>Baixa empregabilidade</strong> (prevalecem trabalhadores qualificados);
+        elevada mecanização com alto uso de insumos químicos.</li>
+      <li><strong>Não depende de incentivos do governo.</strong></li>
+      <li>Predomina no <strong>Sul, Sudeste e Centro-Oeste</strong>. A lousa detalha:
+        <strong>Oeste de SP, Norte do PR, MT, MS, GO e MATOPIBA</strong>.</li>
+    </ul>
+
+    <div class="box trap">
+      <span class="tag">Cuidado com “não alimentares”</span>
+      <p style="margin-bottom:0">
+        Soja e milho <em>são</em> alimentos. O que a aula quer dizer é que, nesse modelo, eles não vão
+        para a mesa do brasileiro: viram <strong>farelo para ração animal, óleo, biodiesel e etanol</strong>,
+        e principalmente <strong>saem do país</strong>. A oposição correta não é “comestível ×
+        não comestível”, e sim <strong>“alimento para o mercado interno” × “commodity para o mercado
+        externo”</strong>. Escreva assim na prova e você não erra.
+      </p>
+    </div>
+
+    <h3>7.6 A tabela que resolve a questão</h3>
+    <div class="tbl-wrap">
+      <table>
+        <caption>Agricultura familiar × agricultura patronal — comparação completa</caption>
+        <thead><tr><th>Critério</th><th>Familiar</th><th>Patronal / agronegócio</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlab">Proporção das propriedades</td><td>~80%</td><td>~15%</td></tr>
+          <tr><td class="rowlab">Tamanho</td><td>Pequenas e médias</td><td>Médias, grandes e latifúndios</td></tr>
+          <tr><td class="rowlab">Origem histórica</td><td>Imigração do século XIX</td><td>Revolução Verde (1960+)</td></tr>
+          <tr><td class="rowlab">Gestão</td><td>Familiar, sem hierarquia formal</td><td>Patronal, com hierarquia de gestão</td></tr>
+          <tr><td class="rowlab">Destino da produção</td><td class="hl">Mercado interno</td><td class="hl">Mercado externo</td></tr>
+          <tr><td class="rowlab">Tipo de cultura</td><td>Alimentares, policultura</td><td>Commodities, monocultura</td></tr>
+          <tr><td class="rowlab">Investimento</td><td>Baixo a médio</td><td>Alto</td></tr>
+          <tr><td class="rowlab">Tecnologia</td><td>Menor</td><td>Maior (máquina, insumo, transgenia)</td></tr>
+          <tr><td class="rowlab">Produtividade</td><td>Menor</td><td>Maior</td></tr>
+          <tr><td class="rowlab">Empregabilidade</td><td class="hl">Alta</td><td class="hl">Baixa (mão de obra qualificada)</td></tr>
+          <tr><td class="rowlab">Insumos químicos</td><td>Menor uso</td><td>Alto uso</td></tr>
+          <tr><td class="rowlab">Capital estrangeiro</td><td>Praticamente ausente</td><td>Alta participação</td></tr>
+          <tr><td class="rowlab">Relação com o Estado</td><td>Depende de incentivos (PRONAF)</td><td>Não depende de programas</td></tr>
+          <tr><td class="rowlab">Organização</td><td>Cooperativas</td><td>Empresas e tradings</td></tr>
+          <tr><td class="rowlab">Onde predomina</td><td>Interior do Sul, SE, GO, Agreste do NE</td><td>Oeste de SP, N do PR, MT, MS, GO, MATOPIBA</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento — os números do Censo Agropecuário</span>
+      <p style="margin-bottom:0">
+        Os percentuais da aula (80% / 15%) dão a ordem de grandeza correta. Para citar dado oficial,
+        o <strong>Censo Agropecuário do IBGE de 2017</strong> mostra que os estabelecimentos
+        familiares são cerca de <strong>77%</strong> do total, ocupam aproximadamente
+        <strong>23% da área</strong> e respondem por perto de <strong>23% do valor da produção</strong> —
+        mas por cerca de <strong>dois terços do pessoal ocupado</strong> no campo.
+        A síntese que a banca adora: <em>a agricultura familiar é maioria em número e em gente,
+        minoria em terra</em>.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 8 ============================ -->
+  <section class="mod" id="m8">
+    <div class="mod-head">
+      <span class="num">Módulo 08 — Produção agrícola</span>
+      <h2>As grandes lavouras brasileiras</h2>
+      <p class="sub">Soja, café e cana têm cada uma sua geografia e sua história. As três aparecem em prova ligadas a território, transporte e ambiente.</p>
+    </div>
+
+    <h3>8.1 SOJA — a lavoura que reorganizou o mapa do Brasil</h3>
+    <ul class="clean">
+      <li>Cultura <strong>tradicional das áreas subtropicais e temperadas</strong>. Cultivada
+        inicialmente no <strong>RS e no PR</strong>.</li>
+      <li><strong>Década de 1970:</strong> começa a expansão da soja para as <strong>áreas tropicais</strong>
+        graças ao <strong>melhoramento do solo</strong> — o uso da <strong>calagem</strong>.</li>
+    </ul>
+
+    <div class="box key">
+      <span class="tag">O detalhe técnico que explica tudo</span>
+      <p style="margin-bottom:0">
+        A <strong>calagem</strong> é a aplicação de calcário para <strong>corrigir a acidez</strong>
+        do solo. O Cerrado tem latossolos profundos, mas ácidos e com alumínio tóxico às raízes.
+        Corrigido o pH, aquele solo “ruim” virou uma das maiores fronteiras agrícolas do planeta —
+        com relevo plano (ótimo para máquina), chuvas de verão bem definidas e
+        <strong>terra barata</strong>. É a explicação de por que a soja subiu do Sul para o Centro-Oeste.
+      </p>
+    </div>
+
+    <h4>1ª Frente de expansão (1970–1990): MS, MT e GO</h4>
+    <ul class="clean">
+      <li>Aumento crescente da ocupação por meio de <strong>empresas de colonização privadas e
+        públicas</strong> (projetos promovidos pelo governo).</li>
+      <li>Motivado pela <strong>alta demanda de soja no mercado internacional</strong> — a lousa
+        destaca <strong>União Europeia e China</strong>.</li>
+      <li>Favorecido pela <strong>expansão das rodovias</strong>, que passam a conectar o Centro-Oeste
+        às demais regiões.</li>
+      <li>Produção voltada à <strong>exportação</strong>, em <strong>grãos e farelo</strong>.</li>
+    </ul>
+
+    <h4>2ª Frente de expansão (1990 – século XXI): MA, PI, TO e BA</h4>
+    <ul class="clean">
+      <li>É o <strong>MATOPIBA</strong> (MAranhão + TOcantins + PIauí + BAhia).</li>
+      <li>Inclui expansão para <strong>áreas de caatinga</strong>, além do cerrado.</li>
+      <li>Constitui o grande investimento do agronegócio brasileiro:
+        <strong>alto investimento e produtividade, porém baixa empregabilidade</strong>.</li>
+    </ul>
+
+    <h4>Os corredores de exportação</h4>
+    <div class="versus">
+      <div class="side a">
+        <h4>Eixo Sudeste / Sul</h4>
+        <ul class="clean" style="margin-bottom:0">
+          <li>Porto de <strong>Santos (SP)</strong></li>
+          <li>Porto de <strong>Paranaguá (PR)</strong></li>
+          <li>Rota tradicional, mais longa a partir do Centro-Oeste</li>
+        </ul>
+      </div>
+      <div class="mid">×</div>
+      <div class="side b">
+        <h4>Eixo Norte</h4>
+        <ul class="clean" style="margin-bottom:0">
+          <li>Porto de <strong>Itaqui (MA)</strong></li>
+          <li><strong>Ferrovia Norte-Sul</strong> e <strong>BR-163</strong></li>
+          <li><strong>Reduz os custos</strong> e fica <strong>mais próximo dos mercados
+            consumidores</strong> (Europa e Ásia via Canal do Panamá)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="box prova">
+      <span class="tag">Isso cai muito</span>
+      <p style="margin-bottom:0">
+        A migração do escoamento para o <strong>“Arco Norte”</strong> é um dos assuntos preferidos
+        das bancas hoje. Motivo econômico: o <strong>custo logístico</strong> — o Brasil colhe barato
+        e transporta caro. Motivo geográfico: de Sinop (MT) até Santos são ~2.000 km de rodovia; até
+        os portos do Norte, bem menos. Motivo ambiental: a BR-163 e os portos fluviais do Tapajós
+        aumentam a pressão de desmatamento sobre a Amazônia.
+      </p>
+    </div>
+
+    <h4>O custo ambiental</h4>
+    <p>
+      A soja <strong>faz parte das frentes pioneiras de ocupação</strong> sobre as áreas de
+      <strong>CERRADO</strong> e <strong>AMAZÔNIA</strong>, ocasionando <strong>grande perda florestal</strong>
+      desses biomas. A lousa acrescenta ainda a <strong>caatinga</strong> na expansão do MATOPIBA.
+    </p>
+
+<div class="schema">
+ <b>TRAJETÓRIA DA SOJA NO TERRITÓRIO</b>
+
+ <i>1960s</i> ──────► <i>1970-90</i> ─────────► <i>1990-hoje</i>
+ RS / PR          MS, MT, GO           MA, TO, PI, BA
+ (subtropical)    (1ª frente)          (2ª frente = MATOPIBA)
+    │                 │                     │
+ terra roxa      calagem +            terra barata +
+ clima temperado rodovias +           cerrado corrigido +
+                 colonização          caatinga incorporada
+                      │                     │
+                      └────────► <u>DESMATAMENTO DE CERRADO E AMAZÔNIA</u>
+</div>
+
+    <p class="small">
+      O slide traz ainda quatro mapas de variação da produção (1975-1985, 1985-1995, 1995-2005,
+      2005-2015): eles mostram, em sequência, a mancha da soja migrando do Sul para o Centro-Oeste
+      e depois avançando sobre o Matopiba. É a mesma história contada em cartografia.
+    </p>
+
+    <hr class="rule">
+
+    <h3>8.2 CAFÉ — a lavoura que construiu São Paulo</h3>
+    <h4>Fim do século XIX, começo do XX</h4>
+    <ul class="clean">
+      <li>Cultura tradicional dos <strong>domínios de mares de morros</strong> da
+        <strong>Serra Fluminense</strong> e do <strong>Vale do Paraíba</strong>.</li>
+      <li><strong>Impulsiona a economia brasileira</strong>, levando ao <strong>desenvolvimento
+        urbano do eixo RJ–SP</strong>.</li>
+      <li>Absorveu boa parte da mão de obra formada por <strong>ex-escravizados</strong> e
+        <strong>imigrantes europeus</strong> (italianos, espanhóis, portugueses).</li>
+    </ul>
+
+    <h4>Pós-década de 1930</h4>
+    <ul class="clean">
+      <li>Sofre <strong>forte declínio com a crise de 1929</strong>, levando a
+        <strong>oligarquia cafeeira a voltar-se para a nascente atividade industrial</strong> no Brasil.</li>
+      <li>Recupera-se gradativamente e começa a se expandir para o <strong>interior de SP</strong>,
+        o <strong>Sul de Minas Gerais</strong> e o <strong>Espírito Santo</strong>.</li>
+      <li>O Brasil é hoje o <strong>maior produtor e exportador do mundo</strong>.</li>
+    </ul>
+
+    <div class="box comp">
+      <span class="tag">Complemento — precisão sobre o percentual</span>
+      <p style="margin-bottom:0">
+        O material afirma “metade do volume total”. Guarde a ideia central, que é indiscutível
+        (o Brasil lidera com folga), mas saiba que os dados atuais apontam algo em torno de
+        <strong>um terço a 40% da produção mundial</strong>. A liderança é histórica e não está em
+        disputa — o Vietnã é o segundo colocado, especializado em <em>robusta</em>/conilon, enquanto
+        o Brasil domina o <em>arábica</em>.
+      </p>
+    </div>
+
+    <h4>A “marcha do café”</h4>
+    <p>
+      O mapa do slide mostra o deslocamento da lavoura em quatro tempos. Essa migração é o exemplo
+      clássico de <strong>agricultura itinerante em larga escala</strong>: o café exauria o solo e
+      seguia adiante, deixando para trás pasto degradado.
+    </p>
+    <div class="flow">
+      <div class="step"><span class="n">Até 1850</span><strong>Vale do Paraíba</strong><span class="d">Fluminense e paulista. Berço da lavoura cafeeira e do café escravista.</span></div>
+      <div class="step"><span class="n">1850–1900</span><strong>Zona da Mata mineira e Campinas</strong><span class="d">Expansão sobre terras novas; chegada dos imigrantes.</span></div>
+      <div class="step"><span class="n">1900–1950</span><strong>Centro-Oeste paulista</strong><span class="d">Ribeirão Preto e Bauru, sobre terra roxa; ferrovias acompanham a frente.</span></div>
+      <div class="step"><span class="n">Depois de 1950</span><strong>Norte do PR, Presidente Prudente, ES/Gov. Valadares</strong><span class="d">Últimas frentes; depois, geadas e realocação para o Sul de MG e o ES.</span></div>
+    </div>
+    <div class="box prova">
+      <span class="tag">A articulação que rende nota máxima</span>
+      <p style="margin-bottom:0">
+        Café → acumulação de capital → <strong>ferrovias</strong> (para escoar) →
+        <strong>portos</strong> (Santos) → <strong>imigração</strong> (mão de obra livre) →
+        <strong>mercado consumidor urbano</strong> → e, com a crise de 1929 fechando as exportações,
+        esse capital migra para a <strong>indústria</strong>. É a explicação geográfica de por que a
+        industrialização brasileira nasceu em São Paulo, e não em outro lugar.
+      </p>
+    </div>
+
+    <hr class="rule">
+
+    <h3>8.3 CANA-DE-AÇÚCAR — da colônia ao etanol</h3>
+    <ul class="clean">
+      <li><strong>Cultura tradicional da colônia</strong>, estabelecida nos litorais do
+        <strong>Sudeste e Nordeste</strong> para atender às demandas exportadoras da metrópole
+        portuguesa — em sistema de <strong>plantation</strong>, sobre o <strong>solo de massapê</strong>
+        da <strong>Zona da Mata nordestina</strong>.</li>
+      <li><strong>Perde importância para o café</strong> já no século XIX, porém mantém boa
+        participação na economia brasileira, sobretudo na produção de açúcar.</li>
+      <li>Ao longo do <strong>século XX</strong>, consolida-se na <strong>Zona da Mata nordestina
+        (AL, PE, PB)</strong> e <strong>expande-se para o norte e noroeste de SP</strong> (a lousa
+        acrescenta Goiás e MS), onde se desenvolve um relevante
+        <strong>complexo agroindustrial sucroalcooleiro</strong>, responsável pela produção de
+        <strong>etanol anidro</strong>.</li>
+    </ul>
+
+    <div class="box key">
+      <span class="tag">Por que a cana explodiu em São Paulo</span>
+      <p style="margin-bottom:0">
+        A expansão responde ao <strong>contexto do mercado de petróleo</strong> — commodity da qual
+        o Brasil dependia fortemente no século XX. A busca por <strong>reduzir a dependência do
+        petróleo e de seus preços</strong> impulsiona, na década de <strong>1970</strong>, o
+        <strong>Programa Pró-Álcool</strong>. Ou seja: a geografia da cana paulista é filha direta
+        dos <strong>choques do petróleo de 1973 e 1979</strong>.
+      </p>
+    </div>
+
+    <h4>A cadeia produtiva sucroalcooleira</h4>
+    <div class="flow">
+      <div class="step"><span class="n">Elo 1</span><strong>Fazendas mecanizadas</strong><span class="d">Colheita mecanizada substituiu boa parte do trabalho do cortador de cana.</span></div>
+      <div class="step"><span class="n">Elo 2</span><strong>Usinas de etanol e açúcar</strong><span class="d">A usina fica junto do canavial — cana perde sacarose rápido depois de cortada.</span></div>
+      <div class="step"><span class="n">Elo 3</span><strong>Mercado interno</strong><span class="d">Diferente da soja e do café: o etanol abastece principalmente o Brasil.</span></div>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <ul class="clean" style="margin-bottom:0">
+        <li><strong>Etanol anidro</strong> (praticamente sem água) é <em>misturado à gasolina</em>;
+          <strong>etanol hidratado</strong> abastece direto o motor flex. O slide cita o anidro —
+          é o que entra obrigatoriamente na gasolina brasileira.</li>
+        <li>O <strong>motor flex</strong> (2003) reacendeu a demanda depois de décadas de retração
+          pós-Pró-Álcool.</li>
+        <li>O <strong>bagaço</strong> vira <strong>bioeletricidade</strong> (cogeração) — a usina
+          moderna vende energia para a rede. Isso é o que transforma a cana num
+          <em>complexo agroindustrial</em>, e não numa simples lavoura.</li>
+        <li>A <strong>mecanização da colheita</strong> reduziu drasticamente a queima da palha
+          (menos poluição, menos acidentes) e, ao mesmo tempo, eliminou empregos de baixa
+          qualificação — o mesmo dilema social da modernização que você viu no Módulo 06.</li>
+      </ul>
+    </div>
+    <p class="small">
+      O mapa “Cana-de-açúcar por bioma (2015)” do slide mostra a concentração esmagadora nos biomas
+      <strong>Mata Atlântica</strong> e <strong>Cerrado</strong> — com o núcleo denso no
+      centro-norte paulista e o núcleo litorâneo do Nordeste.
+    </p>
+
+    <hr class="rule">
+
+    <h3>8.4 Outras produções</h3>
+    <div class="grid g2">
+      <div class="tile accent-c">
+        <h4>Fruticultura irrigada</h4>
+        <p class="small">
+          Culturas <strong>altamente modernizadas</strong>, voltadas à produção de frutas ou derivados
+          para <strong>exportação</strong>. Destaque para:
+        </p>
+        <ul class="clean" style="margin-bottom:0">
+          <li><strong>Laranja</strong> no Noroeste Paulista</li>
+          <li>Culturas variadas do <strong>Vale do Médio São Francisco</strong></li>
+        </ul>
+      </div>
+      <div class="tile accent-t">
+        <h4>Algodão</h4>
+        <p class="small" style="margin-bottom:0">
+          Grande produção no <strong>Centro-Oeste</strong> e no <strong>Paraná</strong>, voltada a
+          grandes mercados no exterior e à <strong>indústria têxtil brasileira</strong>.
+          Apresenta <strong>expansão similar à ocorrida com a soja</strong> — inclusive ocupando
+          as mesmas áreas, muitas vezes como segunda safra.
+        </p>
+      </div>
+    </div>
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p style="margin-bottom:0">
+        O <strong>Vale do Médio São Francisco</strong> (polo Petrolina-PE / Juazeiro-BA) é o exemplo
+        brasileiro de <strong>agricultura científica no semiárido</strong>: irrigação por gotejamento
+        com água do São Francisco, alta insolação o ano todo (permite programar a colheita para a
+        entressafra do Hemisfério Norte) e produção de <strong>uva e manga</strong> para exportação.
+        É a prova de que “clima seco” não é sentença — com técnica e água, vira vantagem competitiva.
+        Vale lembrar também o <strong>milho de segunda safra (“safrinha”)</strong>, plantado logo
+        após a soja na mesma área, que fez o Brasil saltar para o topo das exportações de milho.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 9 ============================ -->
+  <section class="mod" id="m9">
+    <div class="mod-head">
+      <span class="num">Módulo 09 — Criações</span>
+      <h2>Pecuária brasileira</h2>
+      <p class="sub">Sistemas, tipos, distribuição regional e impactos ambientais — o bloco que mais aparece associado a Amazônia e emissões.</p>
+    </div>
+
+    <h3>9.1 O que é e o que produz</h3>
+    <div class="box key">
+      <span class="tag">Definição da aula</span>
+      <p>
+        A <strong>pecuária</strong> é uma atividade econômica praticada nas áreas rurais, muito
+        importante para o consumo e o desenvolvimento do ser humano. Ela é voltada diretamente para a
+        <strong>criação de animais com fins econômicos e de consumo</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Produtos principais:</strong> carne (bovina, de aves etc.), leite, ovos e mel.
+        <strong>Fibras para a indústria:</strong> couro, lã e seda — usadas em roupas e calçados;
+        o couro também é bastante usado nas indústrias <strong>automobilística e moveleira</strong>.
+        Há ainda os ossos e outros subprodutos.
+      </p>
+    </div>
+
+    <h3>9.2 Os três sistemas de criação</h3>
+    <div class="grid g3">
+      <div class="tile accent-l">
+        <span class="cap">Sistema 01</span>
+        <h4>Pecuária extensiva</h4>
+        <p class="small">
+          Criação <strong>a pasto</strong>, geralmente <strong>sem grandes investimentos</strong> e
+          com ocupação de <strong>grandes áreas</strong>. Pode ocorrer tanto em grandes latifúndios
+          quanto em pequenas áreas familiares. É o gado <strong>solto</strong>, com certa liberdade.
+        </p>
+        <p class="small" style="margin-bottom:0">
+          Considerada ideal para o <strong>gado de corte</strong>. É a <strong>pecuária tradicional</strong>.
+        </p>
+      </div>
+      <div class="tile accent-t">
+        <span class="cap">Sistema 02</span>
+        <h4>Pecuária intensiva</h4>
+        <p class="small">
+          Mais <strong>moderna</strong>: criação por <strong>confinamento</strong> e adoção de
+          procedimentos tecnológicos — <strong>manipulação genética</strong>,
+          <strong>inseminação artificial</strong>, entre outras estratégias.
+        </p>
+        <p class="small" style="margin-bottom:0">
+          <strong>Alto custo</strong> de produção, porém <strong>maior produtividade</strong>.
+          Volta-se mais ao <strong>gado de leite</strong>.
+        </p>
+      </div>
+      <div class="tile accent-c">
+        <span class="cap">Sistema 03</span>
+        <h4>Pecuária semi-intensiva</h4>
+        <p class="small" style="margin-bottom:0">
+          Moderna, emprega <strong>alta tecnologia</strong>, volta-se para o
+          <strong>gado de corte</strong>, mas em <strong>pastos abertos</strong> — é o meio-termo
+          entre o pasto tradicional e o confinamento.
+        </p>
+      </div>
+    </div>
+
+    <div class="box trap">
+      <span class="tag">Ponto de atenção</span>
+      <p style="margin-bottom:0">
+        Repare na lógica: <strong>extensiva → corte</strong>, <strong>intensiva → leite</strong>,
+        <strong>semi-intensiva → corte com tecnologia</strong>. Faz sentido físico: o boi de corte
+        precisa apenas ganhar peso e pode fazer isso andando pelo pasto; a vaca leiteira precisa de
+        alimentação controlada, ordenha diária e manejo sanitário — o que exige proximidade,
+        instalação e capital.
+      </p>
+    </div>
+
+    <h3>9.3 Os três tipos, pela finalidade</h3>
+    <div class="tbl-wrap">
+      <table>
+        <caption>Tipos de pecuária conforme o produto destinado ao mercado</caption>
+        <thead><tr><th>Tipo</th><th>Animais</th><th>Produto</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlab">Pecuária de corte</td><td>Bovinos, suínos, aves</td><td class="hl">Produção e fornecimento de carne</td></tr>
+          <tr><td class="rowlab">Pecuária leiteira</td><td>Bovinos (e caprinos)</td><td class="hl">Produção e fornecimento de leite</td></tr>
+          <tr><td class="rowlab">Pecuária de lã</td><td><strong>Caprinos e ovinos</strong></td><td class="hl">Produção e fornecimento de lã</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>9.4 Distribuição regional dos sistemas</h3>
+<div class="schema" role="img" aria-label="Distribuição regional dos sistemas de pecuária no Brasil">
+ <b>PECUÁRIA EXTENSIVA</b>  ──► <u>Arco do Desmatamento</u>
+                             Sertão do Nordeste
+                             Norte de Minas Gerais
+
+ <b>PECUÁRIA SEMI-INTENSIVA</b> ──► MT, MS, GO
+                                Oeste Paulista
+                                Triângulo Mineiro
+
+ <b>PECUÁRIA INTENSIVA</b>  ──► Sul de Minas Gerais
+                             Vale do Paraíba
+                             Goiás
+</div>
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p style="margin-bottom:0">
+        O <strong>Arco do Desmatamento</strong> é a faixa em forma de arco que vai do
+        <strong>leste e sul do Pará</strong>, passando por <strong>Mato Grosso</strong>,
+        <strong>Rondônia</strong> e chegando ao <strong>Acre</strong>. É a borda em que a fronteira
+        agropecuária avança sobre a floresta amazônica. E aqui está a sequência que a banca cobra:
+        <span class="mono">abertura de estrada → extração de madeira → derrubada e queima →
+        capim/pasto → (anos depois) soja</span>. A pecuária extensiva é frequentemente a
+        <strong>primeira ocupante</strong>, porque é barata e serve como forma de
+        <em>“marcar posse”</em> da terra — o que a liga diretamente à grilagem.
+      </p>
+    </div>
+
+    <h3>9.5 Impactos ambientais da pecuária</h3>
+    <div class="grid g2">
+      <div class="tile accent-t">
+        <h4>Desmatamento</h4>
+        <p class="small" style="margin-bottom:0">Ampliação do desmatamento para <strong>expansão dos pastos</strong>.</p>
+      </div>
+      <div class="tile accent-c">
+        <h4>Degradação do solo</h4>
+        <p class="small" style="margin-bottom:0">
+          Pelo <strong>pisoteamento constante do gado</strong>, associado a regimes de
+          <strong>alta umidade</strong> ou de <strong>seca extrema</strong> — o solo compacta,
+          perde porosidade e deixa de infiltrar água.
+        </p>
+      </div>
+      <div class="tile accent-a">
+        <h4>Emissão de metano (CH₄)</h4>
+        <p class="small" style="margin-bottom:0">
+          Emissão de gás metano na atmosfera pela digestão animal — gás de efeito estufa muito mais
+          potente que o CO₂ por molécula.
+        </p>
+      </div>
+      <div class="tile accent-l">
+        <h4>Contaminação de água e solo</h4>
+        <p class="small" style="margin-bottom:0">
+          Contaminação do <strong>lençol freático</strong> e do solo por <strong>dejetos animais</strong>
+          e por <strong>insumos químicos</strong> voltados ao desenvolvimento do pasto.
+        </p>
+      </div>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento — duas precisões técnicas</span>
+      <ul class="clean" style="margin-bottom:0">
+        <li>O slide fala em “flatulência”. Na verdade, a maior parte do metano bovino vem da
+          <strong>fermentação entérica</strong> — a digestão no rúmen, eliminada sobretudo pela
+          <strong>eructação (arroto)</strong>, não pela flatulência. Escrever “fermentação entérica”
+          numa dissertativa demonstra domínio real.</li>
+        <li>A alternativa técnica mais citada hoje é a <strong>ILPF</strong> —
+          <strong>Integração Lavoura-Pecuária-Floresta</strong>: na mesma área, alternam-se ou
+          combinam-se cultivo, pasto e árvores. Recupera pastagem degradada, sequestra carbono e
+          aumenta a lotação por hectare, reduzindo a pressão por novas áreas.</li>
+      </ul>
+    </div>
+
+    <h3>9.6 Uma pecuária altamente exportadora</h3>
+    <div class="grid g3">
+      <div class="tile accent-t">
+        <span class="stat">1º</span><span class="lbl">Maior exportador do mundo</span>
+        <p class="small" style="margin-top:.8rem; margin-bottom:0">Vende para cerca de <strong>150 países</strong>.</p>
+      </div>
+      <div class="tile accent-a">
+        <span class="stat" style="color:var(--agua)">4</span><span class="lbl">Grandes mercados</span>
+        <p class="small" style="margin-top:.8rem; margin-bottom:0">
+          <strong>Japão</strong>, <strong>Oriente Médio</strong>, <strong>União Europeia</strong> e
+          <strong>China</strong>.
+        </p>
+      </div>
+      <div class="tile accent-l">
+        <span class="stat alt">30,8 mi</span><span class="lbl">Bovinos abatidos em 2017</span>
+        <p class="small" style="margin-top:.8rem; margin-bottom:0">Produção nacional, segundo o IBGE (dado do slide).</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <caption>Bovinos — animais abatidos em 2017, principais estados produtores (fonte citada no slide: IBGE, Pesquisa Trimestral de Abate de Animais)</caption>
+        <thead><tr><th>Estado</th><th class="num">Cabeças</th><th class="num">%</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlab">Mato Grosso</td><td class="num">4.804.611</td><td class="num hl">15,6</td></tr>
+          <tr><td class="rowlab">Mato Grosso do Sul</td><td class="num">3.436.886</td><td class="num">11,1</td></tr>
+          <tr><td class="rowlab">Goiás</td><td class="num">3.179.805</td><td class="num">10,3</td></tr>
+          <tr><td class="rowlab">São Paulo</td><td class="num">2.912.755</td><td class="num">9,4</td></tr>
+          <tr><td class="rowlab">Minas Gerais</td><td class="num">2.766.901</td><td class="num">9,0</td></tr>
+          <tr><td class="rowlab">Pará</td><td class="num">2.637.185</td><td class="num">8,6</td></tr>
+          <tr><td class="rowlab">Rondônia</td><td class="num">2.259.982</td><td class="num">7,3</td></tr>
+          <tr><td class="rowlab">Rio Grande do Sul</td><td class="num">1.929.178</td><td class="num">6,3</td></tr>
+          <tr class="total"><td>Soma dos oito estados</td><td class="num">23.927.303</td><td class="num">77,6</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box prova">
+      <span class="tag">Como ler esse mapa-tabela</span>
+      <p style="margin-bottom:0">
+        Os três primeiros colocados são do <strong>Centro-Oeste</strong> (MT, MS, GO = 37% do abate
+        nacional), e <strong>Pará e Rondônia juntos somam quase 16%</strong> — ou seja, quase um sexto
+        do abate brasileiro já vem da <strong>Amazônia Legal</strong>. É esse número que sustenta a
+        associação, feita por qualquer banca, entre <strong>pecuária e desmatamento amazônico</strong>,
+        e que explica a exigência internacional por <strong>rastreabilidade</strong> do boi.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 10 ============================ -->
+  <section class="mod" id="m10">
+    <div class="mod-head">
+      <span class="num">Módulo 10 — Organização produtiva</span>
+      <h2>Agricluster e complexos agroindustriais</h2>
+      <p class="sub">O conceito que explica por que o agronegócio moderno não é “agricultura”: é uma cadeia industrial inteira.</p>
+    </div>
+
+    <div class="box key">
+      <span class="tag">Definição da aula</span>
+      <p>
+        <strong>Agricluster</strong> é a região que concentra uma série de <strong>atividades
+        integradas</strong> dentro de uma <strong>cadeia produtiva do agronegócio</strong>. Integra
+        áreas produtivas e de criação vinculadas a <strong>centros de pesquisa e desenvolvimento</strong>,
+        assim como a <strong>indústrias de beneficiamento</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        Reúne, portanto, um complexo de atividades que <strong>agregam valor</strong> à produção
+        agropecuária, visando <strong>competir nos mercados internacionais</strong>.
+        <br><strong>Exemplos citados:</strong> agricluster da <strong>carne no Mato Grosso</strong>
+        e do <strong>frango em Goiás</strong>.
+      </p>
+    </div>
+
+<div class="schema" role="img" aria-label="Cadeia produtiva do agronegócio, a montante e a jusante da porteira">
+ <b>ANTES DA PORTEIRA</b>      <b>DENTRO DA PORTEIRA</b>      <b>DEPOIS DA PORTEIRA</b>
+ (a montante)                (produção)                 (a jusante)
+      │                           │                          │
+ sementes                    lavoura                   beneficiamento
+ fertilizantes               criação                   frigorífico / usina
+ defensivos          ─────►  manejo          ─────►    embalagem
+ máquinas                    colheita                  transporte / porto
+ crédito                                               trading / exportação
+      │                           │                          │
+      └───────────► <i>PESQUISA E DESENVOLVIMENTO</i> ◄───────────┘
+                  (Embrapa, universidades, empresas)
+
+           = <u>COMPLEXO AGROINDUSTRIAL (CAI)</u>
+</div>
+
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão</span>
+      <p>
+        O termo técnico brasileiro é <strong>CAI — Complexo Agroindustrial</strong>. A ideia central:
+        o valor econômico já <em>não está</em> principalmente na lavoura, e sim nos elos
+        <strong>antes</strong> (insumos, máquinas, crédito) e <strong>depois</strong> (indústria,
+        logística, comercialização) dela. O produtor rural fica espremido entre dois oligopólios —
+        compra insumos de poucas empresas e vende para poucas tradings.
+      </p>
+      <p style="margin-bottom:0">
+        Repare que isso <strong>reorganiza o próprio território</strong>: cidades médias do interior
+        (Sorriso e Sinop no MT, Rio Verde em GO, Luís Eduardo Magalhães na BA) crescem como
+        <strong>“cidades do agronegócio”</strong>, com bancos, revendas de máquinas, laboratórios e
+        universidades. Milton Santos chamaria isso de <strong>meio técnico-científico-informacional</strong>
+        chegando ao campo: o rural moderno é tão “urbano-industrial” quanto a cidade.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 11 ============================ -->
+  <section class="mod" id="m11">
+    <div class="mod-head">
+      <span class="num">Módulo 11 — Escala mundial</span>
+      <h2>O Brasil no comércio global e os sistemas agrícolas do mundo</h2>
+      <p class="sub">Aqui a aula sai do território nacional. Primeiro a inserção brasileira nas commodities; depois, o quadro comparativo mundial.</p>
+    </div>
+
+    <h3>11.1 A inserção brasileira</h3>
+    <p>
+      O Brasil apresenta <strong>grande participação no comércio global de commodities</strong>:
+    </p>
+    <p>
+      <span class="pill t">Soja</span><span class="pill t">Café</span><span class="pill t">Algodão</span>
+      <span class="pill t">Milho</span><span class="pill t">Suco de laranja</span>
+      <span class="pill t">Derivados de açúcar</span>
+      <span class="pill t">Carne frigorificada (bovina, suína e aves)</span>
+    </p>
+
+    <div class="grid g2">
+      <div class="tile accent-l">
+        <h4>Maiores importadores</h4>
+        <p class="small" style="margin-bottom:0">
+          <strong>China</strong>, <strong>Japão</strong>, <strong>Oriente Médio</strong> e
+          <strong>União Europeia</strong>.
+        </p>
+      </div>
+      <div class="tile accent-t">
+        <h4>Maiores concorrentes</h4>
+        <p class="small" style="margin-bottom:0">
+          <strong>EUA</strong>, <strong>Argentina</strong>, <strong>Índia</strong> e
+          <strong>Austrália</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div class="box comp">
+      <span class="tag">Complemento — o que é uma commodity</span>
+      <p style="margin-bottom:0">
+        <strong>Commodity</strong> é uma mercadoria <strong>padronizada</strong>, sem diferenciação de
+        marca, negociada em grandes volumes e com <strong>preço definido em bolsas internacionais</strong>
+        (Chicago, para grãos; Nova York e Londres, para café e açúcar). Consequência prática e muito
+        cobrada: o produtor brasileiro <strong>não define o preço do que vende</strong> — é
+        <em>tomador de preço</em>. Isso torna a economia agroexportadora vulnerável à volatilidade e
+        alimenta o debate sobre <strong>reprimarização da pauta de exportações</strong>: vender
+        produto bruto, de baixo valor agregado, e importar manufaturado.
+      </p>
+    </div>
+
+    <h3>11.2 O obstáculo: protecionismo e subsídios agrícolas</h3>
+    <div class="box key">
+      <span class="tag">Definição da aula</span>
+      <p>
+        O mercado de commodities agrícolas é prejudicado por uma prática
+        <strong>PROTECIONISTA</strong>, chamada de <strong>subsídios agrícolas</strong>.
+      </p>
+      <p style="margin-bottom:0">
+        <strong>Protecionismo:</strong> proteção dos governos aos <strong>produtores locais</strong>
+        através da cobrança de <strong>impostos</strong> ou da concessão de <strong>subsídios</strong>.
+        Isso vai de encontro às práticas de <strong>livre-mercado</strong>.
+      </p>
+    </div>
+
+<div class="schema">
+ <b>COMO O PROTECIONISMO FUNCIONA — dois mecanismos</b>
+
+ <i>1) TARIFÁRIO</i>  ──► imposto sobre o produto importado
+                     └─► encarece o concorrente estrangeiro no mercado interno
+
+ <i>2) SUBSÍDIO</i>   ──► dinheiro público repassado ao produtor nacional
+                     └─► ele vende abaixo do custo real e ainda lucra
+                     └─► <u>derruba o preço internacional</u> e desloca
+                         concorrentes mais eficientes (como o Brasil)
+
+ ┌─────────────────────────────────────────────────────────────┐
+ │ Quem mais subsidia: <b>União Europeia (PAC)</b>, <b>EUA (Farm Bill)</b>,   │
+ │ <b>Japão</b>. A disputa corre na <b>OMC</b> — a Rodada de Doha travou  │
+ │ justamente no capítulo agrícola.                            │
+ └─────────────────────────────────────────────────────────────┘
+</div>
+
+    <div class="box trap">
+      <span class="tag">A ironia que rende argumento</span>
+      <p style="margin-bottom:0">
+        Os mesmos países que defendem o <strong>livre-mercado</strong> como doutrina são os que mais
+        <strong>protegem</strong> a própria agricultura. O Brasil é um dos mais competitivos do mundo
+        em custo de produção e, ainda assim, encontra barreiras — tarifárias, sanitárias e, cada vez
+        mais, <strong>ambientais</strong> (exigência de comprovação de que o produto não vem de área
+        desmatada). Nota fina: uma <strong>barreira ambiental</strong> pode ser legítima e, ao mesmo
+        tempo, funcionar como protecionismo disfarçado — saber sustentar os dois lados desse debate
+        é o que diferencia uma boa resposta.
+      </p>
+    </div>
+
+    <h3>11.3 A pauta de exportações brasileira</h3>
+    <p>O infográfico do slide traz o Top 10 das exportações brasileiras (janeiro a novembro de 2015, em US$ bilhões):</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption>Top 10 das exportações brasileiras — jan–nov/2015, US$ bilhões (infográfico do slide)</caption>
+        <thead><tr><th class="num">#</th><th>Produto</th><th class="num">US$ bi</th><th>Natureza</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td class="rowlab">Soja em grão</td><td class="num hl">20,7</td><td>Agropecuária</td></tr>
+          <tr><td class="num">2</td><td class="rowlab">Minério de ferro</td><td class="num">12,8</td><td>Mineral</td></tr>
+          <tr><td class="num">3</td><td class="rowlab">Petróleo em bruto</td><td class="num">10,9</td><td>Mineral</td></tr>
+          <tr><td class="num">4</td><td class="rowlab">Carne de frango</td><td class="num">5,7</td><td>Agropecuária</td></tr>
+          <tr><td class="num">5</td><td class="rowlab">Farelo de soja</td><td class="num">5,4</td><td>Agropecuária</td></tr>
+          <tr><td class="num">6</td><td class="rowlab">Açúcar em bruto</td><td class="num">5,2</td><td>Agropecuária</td></tr>
+          <tr><td class="num">7</td><td class="rowlab">Café em grão</td><td class="num">5,1</td><td>Agropecuária</td></tr>
+          <tr><td class="num">8</td><td class="rowlab">Celulose</td><td class="num">5,0</td><td>Agroindustrial</td></tr>
+          <tr><td class="num">9</td><td class="rowlab">Carne bovina</td><td class="num">4,2</td><td>Agropecuária</td></tr>
+          <tr><td class="num">10</td><td class="rowlab">Milho em grão</td><td class="num">3,9</td><td>Agropecuária</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box prova">
+      <span class="tag">A leitura que a banca espera</span>
+      <p style="margin-bottom:0">
+        Sete dos dez principais produtos são <strong>agropecuários</strong>, e todos os dez são
+        <strong>produtos primários ou semielaborados</strong> — nenhum manufaturado de alta
+        tecnologia. Esse é o retrato empírico da <strong>reprimarização</strong> da pauta brasileira.
+        Repare também na diferença entre <strong>soja em grão (20,7)</strong> e
+        <strong>farelo de soja (5,4)</strong>: exportamos muito mais o grão bruto do que o produto
+        processado, ou seja, <strong>o valor é agregado lá fora</strong>.
+      </p>
+    </div>
+
+    <hr class="rule">
+
+    <h3>11.4 Os sistemas agropecuários no mundo</h3>
+    <div class="box comp">
+      <span class="tag">Complemento para melhor compreensão — todo este bloco</span>
+      <p style="margin-bottom:0">
+        Os slides tratam essencialmente do Brasil. Como o tema pedido inclui “e no mundo”, segue o
+        quadro comparativo mundial, construído com a mesma tipologia da aula
+        (tradicional × moderna, extensivo × intensivo) para que tudo se encaixe.
+      </p>
+    </div>
+
+    <h4>A. Sistemas tradicionais</h4>
+    <div class="grid g3">
+      <div class="tile accent-l">
+        <span class="cap">Ásia das monções</span>
+        <h4>Jardinagem / rizicultura irrigada</h4>
+        <p class="small" style="margin-bottom:0">
+          China, Índia, Vietnã, Indonésia, Bangladesh. Arroz em terraços e várzeas alagadas,
+          <strong>muitíssima mão de obra</strong>, pequenas parcelas, várias safras por ano.
+          Intensiva em <strong>trabalho</strong>, alta produtividade por hectare, baixa por trabalhador.
+        </p>
+      </div>
+      <div class="tile accent-c">
+        <span class="cap">África, Amazônia, Sudeste Asiático</span>
+        <h4>Agricultura itinerante (coivara)</h4>
+        <p class="small" style="margin-bottom:0">
+          Derruba-se e queima-se um trecho de mata, cultiva-se por 2 a 3 anos até o solo se esgotar e
+          desloca-se para outro ponto, deixando o anterior em pousio. Sustentável enquanto há terra e
+          tempo de descanso — destrutiva quando a população cresce e o pousio encurta.
+        </p>
+      </div>
+      <div class="tile accent-t">
+        <span class="cap">Faixa tropical</span>
+        <h4>Plantation</h4>
+        <p class="small" style="margin-bottom:0">
+          Herança colonial: grande propriedade, <strong>monocultura</strong> tropical de exportação,
+          muita mão de obra barata. Café na Colômbia e na Etiópia, cacau na Costa do Marfim e em Gana,
+          banana na América Central, dendê na Malásia e Indonésia, borracha no Sudeste Asiático.
+        </p>
+      </div>
+    </div>
+
+    <h4>B. Sistemas modernos e comerciais</h4>
+    <div class="grid g3">
+      <div class="tile accent-t">
+        <span class="cap">EUA e Canadá</span>
+        <h4>Agricultura empresarial dos <em>belts</em></h4>
+        <p class="small" style="margin-bottom:0">
+          Especialização regional em cinturões: <strong>Corn Belt</strong> (milho e soja, Meio-Oeste),
+          <strong>Wheat Belt</strong> (trigo, Grandes Planícies), <strong>Cotton Belt</strong>
+          (algodão, Sul), <strong>Dairy Belt</strong> (leite, Nordeste). Altíssima mecanização,
+          poucos agricultores e forte <strong>agribusiness</strong> — termo criado em Harvard nos
+          anos 1950 justamente para descrever a cadeia integrada.
+        </p>
+      </div>
+      <div class="tile accent-a">
+        <span class="cap">União Europeia</span>
+        <h4>Agricultura moderna e subsidiada</h4>
+        <p class="small" style="margin-bottom:0">
+          Propriedades pequenas e médias, altíssima produtividade, forte apoio estatal pela
+          <strong>PAC (Política Agrícola Comum)</strong>. A <strong>Holanda</strong> é o caso extremo:
+          país minúsculo entre os maiores exportadores agrícolas do mundo, graças a estufas,
+          hidroponia e pesquisa — o auge da <strong>intensificação em capital e técnica</strong>.
+        </p>
+      </div>
+      <div class="tile accent-l">
+        <span class="cap">Mediterrâneo</span>
+        <h4>Policultura mediterrânea</h4>
+        <p class="small" style="margin-bottom:0">
+          Trigo, oliveira e videira — a “tríade mediterrânea” — mais frutas cítricas, adaptadas ao
+          verão quente e seco. Espanha, Itália, Grécia, Portugal, e por analogia climática Chile,
+          Califórnia, África do Sul e sul da Austrália.
+        </p>
+      </div>
+      <div class="tile accent-c">
+        <span class="cap">Zonas áridas</span>
+        <h4>Agricultura irrigada de alta técnica</h4>
+        <p class="small" style="margin-bottom:0">
+          <strong>Israel</strong> é a referência: irrigação por <strong>gotejamento</strong>,
+          dessalinização, reúso de água, organização em <strong>kibutz</strong> (coletivo) e
+          <strong>moshav</strong> (cooperativo). Mesma lógica do Vale do São Francisco brasileiro.
+        </p>
+      </div>
+      <div class="tile accent-t">
+        <span class="cap">Argentina, Austrália, Nova Zelândia</span>
+        <h4>Pecuária e grãos extensivos de exportação</h4>
+        <p class="small" style="margin-bottom:0">
+          Pampas argentinos (soja, trigo, carne) e as grandes propriedades australianas de
+          <strong>ovinos</strong> — extensivas em área, modernas em técnica. São os concorrentes
+          diretos citados pela aula.
+        </p>
+      </div>
+      <div class="tile accent-a">
+        <span class="cap">Século XX</span>
+        <h4>Economias planificadas</h4>
+        <p class="small" style="margin-bottom:0">
+          <strong>Kolkhoz</strong> (fazenda coletiva) e <strong>sovkhoz</strong> (fazenda estatal) na
+          URSS; <strong>comunas populares</strong> na China maoista, depois substituídas pelo
+          <strong>sistema de responsabilidade familiar</strong> a partir de 1978 — reforma que
+          disparou a produção agrícola chinesa.
+        </p>
+      </div>
+    </div>
+
+    <h4>C. Quem produz o quê no mundo</h4>
+    <div class="tbl-wrap">
+      <table>
+        <caption>Principais produtores mundiais — ordem de grandeza para orientação (as posições oscilam por safra)</caption>
+        <thead><tr><th>Produto</th><th>Líderes mundiais</th><th>Posição do Brasil</th></tr></thead>
+        <tbody>
+          <tr><td class="rowlab">Soja</td><td>Brasil, EUA, Argentina</td><td class="hl">1º produtor e 1º exportador</td></tr>
+          <tr><td class="rowlab">Café</td><td>Brasil, Vietnã, Colômbia</td><td class="hl">1º produtor e 1º exportador</td></tr>
+          <tr><td class="rowlab">Açúcar</td><td>Brasil, Índia, Tailândia</td><td class="hl">1º exportador</td></tr>
+          <tr><td class="rowlab">Suco de laranja</td><td>Brasil, EUA</td><td class="hl">1º produtor e exportador</td></tr>
+          <tr><td class="rowlab">Carne bovina</td><td>EUA, Brasil, China (produção)</td><td class="hl">1º exportador</td></tr>
+          <tr><td class="rowlab">Carne de frango</td><td>EUA, Brasil, China</td><td class="hl">1º exportador</td></tr>
+          <tr><td class="rowlab">Milho</td><td>EUA, China, Brasil</td><td>Entre os maiores exportadores</td></tr>
+          <tr><td class="rowlab">Trigo</td><td>China, Índia, Rússia</td><td>Importador líquido</td></tr>
+          <tr><td class="rowlab">Arroz</td><td>China, Índia, Indonésia</td><td>Autossuficiente</td></tr>
+          <tr><td class="rowlab">Algodão</td><td>China, Índia, Brasil, EUA</td><td>Entre os maiores exportadores</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box trap">
+      <span class="tag">Contraste que vale ouro na dissertativa</span>
+      <p style="margin-bottom:0">
+        Note o padrão: o Brasil lidera nas <strong>commodities de exportação</strong> (soja, café,
+        açúcar, carnes) e é <strong>importador</strong> justamente no <strong>trigo</strong> — cereal
+        de clima temperado, base do pão que o brasileiro come todo dia. Traduzindo: nosso sistema
+        agropecuário é <strong>extraordinariamente eficiente para o mercado externo</strong> e
+        relativamente frágil na produção de alguns alimentos básicos do mercado interno — que ficam a
+        cargo, sobretudo, da <strong>agricultura familiar</strong>. Essa tensão entre
+        <strong>segurança alimentar</strong> e <strong>vocação exportadora</strong> é o grande debate
+        contemporâneo do campo brasileiro.
+      </p>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 12 ============================ -->
+  <section class="mod" id="m12">
+    <div class="mod-head">
+      <span class="num">Módulo 12 — Antierro</span>
+      <h2>Pegadinhas e confusões frequentes</h2>
+      <p class="sub">As quinze trocas que mais derrubam aluno bom neste conteúdo. Leia na véspera da prova.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="tile accent-t"><span class="cap">Erro 01</span><h4>Arenização × desertificação</h4><p class="small" style="margin-bottom:0">Arenização: clima <strong>úmido</strong>, sobre arenito, Sudoeste do RS. Desertificação: clima <strong>seco</strong>, semiárido nordestino. É a troca campeã.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 02</span><h4>Lixiviação × erosão</h4><p class="small" style="margin-bottom:0">Lixiviação: o solo <strong>fica</strong>, o nutriente desce (empobrecimento <strong>químico</strong>). Erosão: o solo <strong>vai embora</strong> (perda <strong>física</strong>).</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 03</span><h4>Produção × produtividade</h4><p class="small" style="margin-bottom:0">Produção é volume total; produtividade é volume <strong>por hectare e por tempo</strong>. O Brasil é gigante na primeira e mediano na segunda em várias cadeias.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 04</span><h4>Extensivo = atrasado?</h4><p class="small" style="margin-bottom:0">Não. Uma fazenda de soja totalmente mecanizada é extensiva em <strong>área</strong> e intensiva em <strong>capital</strong>. Extensivo diz respeito à relação produção/área.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 05</span><h4>Latossolo = solo fértil?</h4><p class="small" style="margin-bottom:0">Não. É <strong>profundo</strong>, e profundo justamente por ser muito lavado — logo, tende a ser <strong>ácido e pobre</strong>. Precisou de calagem para virar celeiro.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 06</span><h4>Terra roxa é roxa?</h4><p class="small" style="margin-bottom:0">É vermelha. O nome vem de <em>rosso</em>, dos imigrantes italianos. Origem: <strong>basalto</strong> (rocha vulcânica), não calcário — esse é o massapê.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 07</span><h4>Frente de expansão × frente pioneira</h4><p class="small" style="margin-bottom:0">Expansão: camponeses, posseiros, subsistência, sem título. Pioneira: <strong>capitalista</strong>, com estrada, crédito, cartório e mercado de terras.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 08</span><h4>Modernização = democratização?</h4><p class="small" style="margin-bottom:0">Ao contrário. No Brasil foi <strong>modernização conservadora</strong>: mudou a técnica, manteve (e reforçou) a concentração fundiária.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 09</span><h4>Agricultura familiar = subsistência</h4><p class="small" style="margin-bottom:0">Não. A familiar moderna é <strong>comercial</strong>, vende no mercado interno e se organiza em cooperativas. Subsistência é autoconsumo, sem lógica de mercado.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 10</span><h4>Familiar = insignificante</h4><p class="small" style="margin-bottom:0">É a maioria dos estabelecimentos, emprega a maior parte das pessoas no campo e abastece o mercado interno. Minoria em <strong>terra</strong>, não em importância.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 11</span><h4>Agronegócio gera muito emprego</h4><p class="small" style="margin-bottom:0">Gera muita <strong>renda</strong> e pouco <strong>emprego direto</strong>: alta mecanização, mão de obra qualificada e reduzida. É um dos traços definidores do modelo patronal.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 12</span><h4>Jardinagem = baixa produtividade</h4><p class="small" style="margin-bottom:0">Tradicional, sim; improdutiva por área, não. É intensiva em <strong>trabalho</strong>, com altíssimo rendimento por hectare.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 13</span><h4>Pecuária intensiva = mais impacto?</h4><p class="small" style="margin-bottom:0">Por área, ela concentra dejetos; mas <strong>por quilo produzido</strong>, tende a exigir muito menos terra — por isso a intensificação é apresentada como saída para o desmatamento.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 14</span><h4>Etanol anidro × hidratado</h4><p class="small" style="margin-bottom:0">Anidro: sem água, <strong>misturado à gasolina</strong>. Hidratado: abastece direto o motor flex. O slide fala do <strong>anidro</strong>.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 15</span><h4>Commodity = produto industrializado</h4><p class="small" style="margin-bottom:0">Commodity é mercadoria <strong>padronizada, de baixo valor agregado</strong>, com preço definido em bolsa. É o oposto do manufaturado diferenciado.</p></div>
+      <div class="tile accent-t"><span class="cap">Erro 16</span><h4>“Não alimentar” significa incomível</h4><p class="small" style="margin-bottom:0">Significa <strong>não destinado ao mercado interno de alimentos</strong>: vira ração, óleo, combustível ou é exportado. Soja e milho são alimentos, mas circulam como commodity.</p></div>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 13 ============================ -->
+  <section class="mod" id="m13">
+    <div class="mod-head">
+      <span class="num">Módulo 13 — Estratégia de prova</span>
+      <h2>O que mais cai nos vestibulares concorridos</h2>
+      <p class="sub">Como cada banca costuma abordar este conteúdo — e o que treinar em cada caso.</p>
+    </div>
+
+    <div class="grid g2">
+      <div class="tile accent-t">
+        <h4>FUVEST</h4>
+        <ul class="clean" style="margin-bottom:0">
+          <li><strong>Estrutura fundiária e sua origem colonial</strong> — quase sempre em questão dissertativa, pedindo processo histórico, não definição.</li>
+          <li>Interpretação de <strong>tabelas</strong> como a do INCRA: comparar % de imóveis com % de área.</li>
+          <li><strong>Expansão da fronteira agrícola</strong> sobre Cerrado e Amazônia, com o vocabulário correto (frente pioneira, grilagem, arco do desmatamento).</li>
+          <li>Relação <strong>café → industrialização paulista</strong>.</li>
+        </ul>
+      </div>
+      <div class="tile accent-c">
+        <h4>UNICAMP</h4>
+        <ul class="clean" style="margin-bottom:0">
+          <li>Enunciados com <strong>texto de autor</strong> (Caio Prado Jr., Milton Santos, Graziano) pedindo articulação crítica.</li>
+          <li><strong>Conflitos no campo</strong>, reforma agrária, MST, povos indígenas e quilombolas.</li>
+          <li><strong>Modernização conservadora</strong> e suas consequências sociais.</li>
+          <li>Agricultura familiar × agronegócio como <strong>dois projetos de país</strong>, não como simples tipologia.</li>
+        </ul>
+      </div>
+      <div class="tile accent-l">
+        <h4>UNESP</h4>
+        <ul class="clean" style="margin-bottom:0">
+          <li><strong>Solos e degradação</strong>: laterização, lixiviação, arenização, voçorocas — com foto ou perfil.</li>
+          <li><strong>Complexo sucroalcooleiro paulista</strong>: Pró-Álcool, mecanização, etanol.</li>
+          <li><strong>Fruticultura irrigada</strong> e o Vale do São Francisco.</li>
+          <li>Leitura de <strong>mapas temáticos</strong> de produção agrícola.</li>
+        </ul>
+      </div>
+      <div class="tile accent-a">
+        <h4>ENEM</h4>
+        <ul class="clean" style="margin-bottom:0">
+          <li><strong>Impactos socioambientais</strong>: desmatamento, agrotóxicos, metano, êxodo rural.</li>
+          <li><strong>Agricultura familiar e segurança alimentar</strong> — recorte social recorrente.</li>
+          <li><strong>Trabalho no campo</strong>: mecanização, desemprego, trabalho análogo à escravidão.</li>
+          <li>Textos curtos com <strong>gráfico ou infográfico</strong> pedindo inferência direta.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box prova">
+      <span class="tag">Os cinco temas que eu apostaria</span>
+      <ol style="margin-bottom:0">
+        <li><strong>Concentração fundiária:</strong> origem colonial → consequências atuais → reforma agrária.</li>
+        <li><strong>Expansão da soja:</strong> calagem + Cerrado + rodovias + Arco Norte + desmatamento.</li>
+        <li><strong>Revolução Verde:</strong> pacote técnico, ganhos de produtividade, custos sociais e ambientais.</li>
+        <li><strong>Familiar × patronal:</strong> destino da produção, emprego, tecnologia, políticas públicas.</li>
+        <li><strong>Degradação dos solos:</strong> distinguir com precisão os quatro processos.</li>
+      </ol>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 14 ============================ -->
+  <section class="mod" id="m14">
+    <div class="mod-head">
+      <span class="num">Módulo 14 — Videoaulas</span>
+      <h2>Aulas completas no YouTube</h2>
+      <p class="sub">Cada botão abre <strong>diretamente</strong> o vídeo indicado, em nova aba. Todos foram conferidos como públicos e disponíveis; se algum canal remover o conteúdo depois, o link deixa de funcionar — é a única ressalva possível.</p>
+    </div>
+
+    <h3>Visão geral do espaço agrário</h3>
+    <div class="vid-grid">
+      <a class="vid" href="https://www.youtube.com/watch?v=HOJ4IaTuG2I" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Descomplica</span>
+        <span class="tt">Espaço agrário (1/2): Sistemas Agrícolas</span>
+        <span class="ds">Aula de Geografia sobre os sistemas agrícolas para o ENEM. Cobre exatamente o Módulo 01 e o Módulo 07 desta aula.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=DAKuO_CbPYo" target="_blank" rel="noopener noreferrer">
+        <span class="ch">ProEnem · Prof. Leandro Almeida</span>
+        <span class="tt">Espaço Agrário: Sistemas agrícolas</span>
+        <span class="ds">Uma das aulas mais assistidas do tema. Ótima para consolidar a tipologia dos sistemas de produção.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=7DXuzcD5erI" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Aulão completo · ENEM</span>
+        <span class="tt">TUDO de Geografia Agrária para o ENEM</span>
+        <span class="ds">Aulão longo e recente, cobrindo o conteúdo agrário de ponta a ponta. Bom para revisão geral.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=MnPSvu2jlLY" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Aula 05 — Geografia</span>
+        <span class="tt">A produção agropecuária brasileira</span>
+        <span class="ds">O espaço agrário brasileiro com foco no mapa da produção agrícola — complementa o Módulo 08.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+    </div>
+
+    <h3>Solos e degradação</h3>
+    <div class="vid-grid">
+      <a class="vid" href="https://www.youtube.com/watch?v=8Qx8Stlw0B0" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Brasil Escola</span>
+        <span class="tt">Solos — pedogênese e tipos de solo</span>
+        <span class="ds">Formação dos solos e diferenças entre os tipos segundo o processo predominante. Base do Módulo 03.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=YjULv1hxxZQ" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Geografia pro ENEM</span>
+        <span class="tt">Tipos de solo, intemperismo e erosão</span>
+        <span class="ds">Composição do solo e processos erosivos — ideal para fixar horizontes e voçorocas.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=osmgEif3XWY" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Videoaula de Geografia</span>
+        <span class="tt">Laterização, lixiviação e solos laterizados</span>
+        <span class="ds">Vídeo dedicado justamente aos dois processos que mais confundem os alunos.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+    </div>
+
+    <h3>Estrutura fundiária e reforma agrária</h3>
+    <div class="vid-grid">
+      <a class="vid" href="https://www.youtube.com/watch?v=L7J8Ke8_gjs" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Ricardo Marcílio</span>
+        <span class="tt">Agricultura do Brasil — Estrutura Fundiária (aula completa)</span>
+        <span class="ds">Aula longa: das sesmarias à Lei de Terras e às leis que garantiram a concentração. Cobre todo o Módulo 04.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=nsW-guAeYrQ" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Brasil Escola</span>
+        <span class="tt">Estrutura fundiária do Brasil</span>
+        <span class="ds">Categorias de imóveis rurais e as razões históricas da concentração. Direto ao ponto.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=omeGkWLmkHk" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Brasil Escola</span>
+        <span class="tt">Reforma agrária</span>
+        <span class="ds">Histórico da política de reforma agrária e os movimentos sociais ligados a ela. Base do Módulo 05.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=9QH704AvGzY" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Curso Enem Gratuito</span>
+        <span class="tt">Reforma agrária e conflitos no campo</span>
+        <span class="ds">Foca nos conflitos — exatamente o recorte que a Unicamp costuma cobrar.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=JR-qXYFeuDQ" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Geografia — Ensino Médio</span>
+        <span class="tt">Estrutura fundiária brasileira e conflitos no campo</span>
+        <span class="ds">Fazendeiros, grileiros e populações tradicionais na disputa pela terra.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+    </div>
+
+    <h3>Modernização, modelos e agronegócio</h3>
+    <div class="vid-grid">
+      <a class="vid" href="https://www.youtube.com/watch?v=e4ABcrUWy3E" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Descomplica · Quer Que Desenhe</span>
+        <span class="tt">Revolução Verde</span>
+        <span class="ds">O processo de modernização do campo e seus impactos nas relações de trabalho, com mapa mental. Módulo 06.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=5BDDygVfc98" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Descomplica · Quer Que Desenhe</span>
+        <span class="tt">Agricultura no Brasil</span>
+        <span class="ds">Panorama ilustrado da agricultura brasileira — bom fechamento visual dos Módulos 07 e 08.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+      <a class="vid" href="https://www.youtube.com/watch?v=lyS9Hi3m4Do" target="_blank" rel="noopener noreferrer">
+        <span class="ch">Stoodi · Prof. Érico</span>
+        <span class="tt">Sistemas agropecuários para o ENEM e vestibulares</span>
+        <span class="ds">Fecha a tipologia completa: sistemas agrícolas e pecuários lado a lado.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+    </div>
+
+    <h3>Pecuária</h3>
+    <div class="vid-grid">
+      <a class="vid" href="https://www.youtube.com/watch?v=51BhPucd5Q4" target="_blank" rel="noopener noreferrer">
+        <span class="ch">JeanGrafia</span>
+        <span class="tt">O que é criação intensiva e extensiva</span>
+        <span class="ds">Curto e cirúrgico sobre a distinção central do Módulo 09.</span>
+        <span class="go">Abrir vídeo ↗</span>
+      </a>
+    </div>
+  </section>
+
+<!-- ============================ MÓDULO 15 ============================ -->
+  <section class="mod" id="m15">
+    <div class="mod-head">
+      <span class="num">Módulo 15 — Consolidação</span>
+      <h2>Revisão final e autoteste</h2>
+      <p class="sub">Primeiro a síntese de tudo em uma página; depois, doze perguntas para checar se ficou de pé.</p>
+    </div>
+
+    <h3>15.1 A aula inteira em vinte linhas</h3>
+    <div class="card">
+      <ul class="check">
+        <li><strong>Espaço rural = espaço agropecuário</strong> = lavouras + criações = setor primário.</li>
+        <li><strong>Produtividade</strong> = produção por área e por tempo. Depende de <strong>tecnologia, trabalhadores e clima</strong>.</li>
+        <li><strong>Extensivo</strong>: propriedades maiores, baixa produtividade. <strong>Intensivo</strong>: propriedades menores, maior produtividade.</li>
+        <li>Potencial brasileiro: <strong>solos férteis, clima favorável, tradição agrícola, reservas hídricas</strong>.</li>
+        <li>Fertilidade = <strong>água + sais minerais + matéria orgânica (húmus)</strong>. Solos férteis: <strong>massapê</strong> (calcário/NE), <strong>terra roxa</strong> (basalto/SP-PR-SC-RS), <strong>várzea</strong>.</li>
+        <li>Profundidade: <strong>latossolo</strong> (profundo, úmido) × <strong>litossolo</strong> (raso, seco, caatinga).</li>
+        <li>Quatro problemas do solo: <strong>lixiviação, laterização, erosão, arenização</strong> — e arenização <strong>≠</strong> desertificação.</li>
+        <li>Estrutura fundiária brasileira: <strong>injusta desde as origens</strong>, por causa do sentido exportador da colonização (Caio Prado Jr.).</li>
+        <li>Números-chave: <strong>0,8% dos imóveis ocupam 42,5% da área</strong>; <strong>1% das propriedades ocupa 48% das terras</strong>.</li>
+        <li>Uso do território (Embrapa): <strong>61% vegetação nativa</strong>, <strong>38,7% propriedades rurais</strong> (19,7% pastagem, 8% lavoura), 11,3% outros.</li>
+        <li><strong>Reforma agrária de novo tipo</strong> = distribuir terra + capacitar + financiar insumos.</li>
+        <li>Períodos: <strong>até 1940</strong> (plantation, familiar imigrante, subsistência) → <strong>1940-2000</strong> (Revolução Verde, êxodo rural) → <strong>séc. XXI</strong> (agronegócio exportador e cadeias agroindustriais).</li>
+        <li><strong>Modernização conservadora</strong>: mudou a técnica, manteve a concentração.</li>
+        <li>Espaço rural atual: <strong>espaços modernos</strong>, <strong>espaços rudimentares</strong> e <strong>frentes pioneiras</strong>.</li>
+        <li><strong>Familiar</strong> (~80%): alimentos, mercado interno, cooperativas, PRONAF, alta empregabilidade. <strong>Patronal</strong> (~15%): commodities, mercado externo, alta tecnologia, capital estrangeiro, baixa empregabilidade.</li>
+        <li><strong>Soja</strong>: RS/PR → 1ª frente MS-MT-GO (calagem + rodovias) → 2ª frente MATOPIBA. Escoamento por <strong>Santos/Paranaguá</strong> e pelo <strong>Arco Norte</strong> (Itaqui + Ferrovia Norte-Sul + BR-163).</li>
+        <li><strong>Café</strong>: Vale do Paraíba → interior paulista → Sul de MG e ES. Financiou a <strong>industrialização de São Paulo</strong>.</li>
+        <li><strong>Cana</strong>: massapê nordestino no período colonial → complexo <strong>sucroalcooleiro paulista</strong>, com o <strong>Pró-Álcool</strong> (1970s) respondendo aos choques do petróleo.</li>
+        <li><strong>Pecuária</strong>: extensiva (corte, Arco do Desmatamento, Sertão), semi-intensiva (MT, MS, GO, Oeste Paulista, Triângulo), intensiva (leite, Sul de MG, Vale do Paraíba). <strong>1ª exportadora mundial</strong>.</li>
+        <li><strong>Comércio global</strong>: commodities para China, Japão, Oriente Médio e UE; concorrentes EUA, Argentina, Índia, Austrália; obstáculo = <strong>protecionismo via subsídios</strong>.</li>
+      </ul>
+    </div>
+
+    <h3>15.2 Autoteste — responda antes de abrir</h3>
+
+    <details class="q"><summary><span class="qn">01</span> Qual a diferença exata entre lixiviação e erosão?</summary>
+      <div class="a"><p><b>Lixiviação</b> é a lavagem <b>química</b>: a água da chuva infiltra e carrega os nutrientes das camadas superiores para as camadas profundas. O solo permanece no lugar, mas empobrecido. <b>Erosão</b> é a perda <b>física</b>: o material do solo é desagregado e transportado para fora, em escala laminar, de ravina ou de voçoroca. Ocorrem juntas em áreas desmatadas, mas não são sinônimos.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">02</span> Por que a soja só pôde ocupar o Cerrado a partir dos anos 1970?</summary>
+      <div class="a"><p>Porque foi desenvolvida a técnica de <b>calagem</b> — aplicação de calcário para corrigir a acidez e neutralizar o alumínio tóxico dos latossolos. Somados a relevo plano (favorável à mecanização), chuvas de verão regulares, terra barata e à expansão das rodovias que ligaram o Centro-Oeste ao restante do país, esses fatores viabilizaram a <b>1ª frente de expansão</b> em MS, MT e GO.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">03</span> O que a tabela do INCRA revela quando se comparam as colunas de % de imóveis e % de área?</summary>
+      <div class="a"><p>Que 33,7% dos imóveis (até 10 ha) ocupam apenas 1,4% da área, enquanto 0,8% dos imóveis (acima de 2.000 ha) ocupam <b>42,5%</b> da área. A área média nacional é de 110,3 ha, mas a do maior estrato chega a 6.185,9 ha. É a demonstração numérica da <b>concentração fundiária</b>.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">04</span> Explique, com Caio Prado Jr., por que a concentração fundiária brasileira é estrutural.</summary>
+      <div class="a"><p>Porque a economia constituída com a colonização tinha como finalidade <b>fornecer produtos primários em larga escala aos mercados europeus</b>. Esse "sentido da colonização" exigia grande propriedade, monocultura e trabalho compulsório. A concentração não é um desvio da nossa formação econômica — é o seu próprio princípio organizador, mantido depois pela Lei de Terras, pelo trabalho escravo e, mais recentemente, pela entrada de capital estrangeiro.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">05</span> O que significa "modernização conservadora"?</summary>
+      <div class="a"><p>Que a modernização técnica do campo brasileiro (mecanização, insumos, Revolução Verde) <b>não veio acompanhada</b> de mudança na estrutura de propriedade da terra. Aumentou-se muito a produção e a produtividade, mantendo — e até reforçando — a concentração fundiária, a expulsão de camponeses e o êxodo rural.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">06</span> Diferencie arenização de desertificação, com um exemplo de cada.</summary>
+      <div class="a"><p><b>Arenização</b>: formação de areais em ambiente <b>úmido</b> sobre substrato <b>arenítico</b>, pela lixiviação reiterada somada ao uso produtivo intenso. Exemplo: Sudoeste do Rio Grande do Sul (Alegrete, Quaraí). <b>Desertificação</b>: degradação em ambiente <b>seco/semiárido</b> pelo uso reiterado — sobrepastoreio, desmatamento da caatinga, irrigação mal manejada. Exemplos: Gilbués (PI), Irauçuba (CE), Cabrobó (PE), Seridó (RN/PB).</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">07</span> Liste cinco diferenças entre agricultura familiar e patronal.</summary>
+      <div class="a"><p>(1) Destino: <b>mercado interno</b> × <b>mercado externo</b>. (2) Cultura: <b>alimentares/policultura</b> × <b>commodities/monocultura</b>. (3) Investimento e tecnologia: <b>baixo a médio</b> × <b>alto</b>. (4) Emprego: <b>alta empregabilidade</b> × <b>baixa, com mão de obra qualificada</b>. (5) Relação com o Estado: <b>depende de incentivos (PRONAF)</b> × <b>não depende de programas de governo</b>. Pode-se acrescentar: cooperativas × empresas e tradings; ausência × alta presença de capital estrangeiro.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">08</span> Por que o "Arco Norte" reduz custos de exportação da soja?</summary>
+      <div class="a"><p>Porque encurta a distância entre as áreas produtoras do Centro-Oeste e do Matopiba e os portos: em vez de descer até Santos ou Paranaguá, a produção segue pela <b>BR-163</b> e pela <b>Ferrovia Norte-Sul</b> até <b>Itaqui (MA)</b> e portos do arco setentrional, ficando também mais próxima dos mercados consumidores. Custo logístico menor por tonelada — em contrapartida, aumenta a pressão de ocupação e desmatamento na Amazônia.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">09</span> Como o café explica a industrialização de São Paulo?</summary>
+      <div class="a"><p>O café gerou <b>acumulação de capital</b>, exigiu <b>ferrovias</b> e <b>portos</b>, atraiu <b>imigrantes</b> (mão de obra livre e assalariada) e criou um <b>mercado consumidor urbano</b>. Com a crise de 1929 derrubando as exportações, a oligarquia cafeeira redirecionou esse capital para a <b>indústria nascente</b> — que já encontrava infraestrutura, trabalhadores e mercado prontos, concentrados no eixo Rio–São Paulo.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">10</span> Quais são os três sistemas de criação e a qual finalidade cada um se associa?</summary>
+      <div class="a"><p><b>Extensiva</b>: a pasto, gado solto, grandes áreas, pouco investimento — ideal para <b>gado de corte</b>; é a pecuária tradicional. <b>Intensiva</b>: confinamento, manipulação genética, inseminação artificial, alto custo e alta produtividade — voltada sobretudo ao <b>gado de leite</b>. <b>Semi-intensiva</b>: moderna, alta tecnologia, em <b>pastos abertos</b>, voltada ao <b>gado de corte</b>.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">11</span> Como os subsídios agrícolas prejudicam o produtor brasileiro?</summary>
+      <div class="a"><p>O subsídio é dinheiro público repassado ao produtor de países ricos (PAC europeia, Farm Bill norte-americano). Com ele, esse produtor consegue vender abaixo do custo real e ainda ter lucro, o que <b>derruba o preço internacional</b> da commodity e desloca do mercado concorrentes mais eficientes — como o Brasil. Some-se a isso a cobrança de tarifas sobre o produto importado. É protecionismo praticado justamente por quem prega o livre-mercado, e foi o ponto em que travou a Rodada de Doha na OMC.</p></div>
+    </details>
+
+    <details class="q"><summary><span class="qn">12</span> Por que a jardinagem contraria a ideia de que "tradicional = pouco produtivo"?</summary>
+      <div class="a"><p>Porque ela é intensiva em <b>trabalho</b>, e não em capital. Com pequenas parcelas, terraços, irrigação e enorme quantidade de mão de obra familiar, a rizicultura asiática obtém <b>altíssima produtividade por hectare</b> — em alguns casos com duas ou três colheitas por ano — usando pouquíssima máquina. Baixa é a produtividade <b>por trabalhador</b>, não por área.</p></div>
+    </details>
+
+    <div class="box key" style="margin-top:2rem">
+      <span class="tag">Último conselho</span>
+      <p style="margin-bottom:0">
+        Geografia agrária é o conteúdo em que a banca menos quer definição decorada e mais quer
+        <strong>relação de causa e efeito</strong>. Sempre que travar numa questão, procure a corrente:
+        <span class="mono">condição natural → técnica → estrutura de propriedade → destino da produção
+        → consequência social e ambiental</span>. Ela resolve praticamente qualquer enunciado deste tema.
+      </p>
+    </div>
+  </section>
+
+</div><!-- /wrap -->
+</main>
+
+<footer>
+  <div class="wrap fgrid">
+    <div>
+      <h4>Sobre este material</h4>
+      <p class="small">
+        Aula construída a partir dos slides <em>“O Espaço Agrário no Brasil”</em> (Prof. Ribeiro) e das
+        anotações de lousa <em>“Espaço Rural”</em>. Todo o conteúdo dos dois materiais foi explicado.
+        As passagens marcadas como <strong>“Complemento para melhor compreensão”</strong> são acréscimos
+        externos, incluídos apenas onde ajudam a fechar o raciocínio — especialmente no bloco
+        internacional, que os slides não cobriam.
+      </p>
+      <p class="small" style="margin-bottom:0">
+        Onde a grafia manuscrita permitia mais de uma leitura, adotou-se a interpretação mais provável,
+        com a incerteza sinalizada no próprio texto.
+      </p>
+    </div>
+    <div>
+      <h4>Como usar</h4>
+      <ul class="clean small" style="margin-bottom:0">
+        <li>Leia os módulos 01 a 11 na ordem — eles se encadeiam.</li>
+        <li>Antes da prova, releia só os módulos 12, 13 e 15.</li>
+        <li>Use o autoteste com a resposta fechada primeiro.</li>
+        <li><strong>Ctrl + P</strong> gera uma versão impressa limpa, com as respostas abertas.</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button id="totop" aria-label="Voltar ao topo" title="Voltar ao topo">↑</button>
+
+<script>
+(function(){
+  'use strict';
+
+  // ---------- barra de progresso ----------
+  var bar = document.getElementById('progress');
+  var toTop = document.getElementById('totop');
+
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    bar.style.width = pct + '%';
+    if (h.scrollTop > 600) { toTop.classList.add('on'); } else { toTop.classList.remove('on'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll, {passive:true});
+  onScroll();
+
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
+
+  // ---------- scrollspy ----------
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.chapters a'));
+  var map = {};
+  var targets = [];
+  links.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) { map[id] = a; targets.push(el); }
+  });
+
+  var nav = document.querySelector('nav.chapters');
+  var current = null;
+
+  function spy(){
+    if (!targets.length) return;
+    var line = 130; // linha de leitura, logo abaixo da barra fixa
+    var found = targets[0];
+    for (var i = 0; i < targets.length; i++) {
+      if (targets[i].getBoundingClientRect().top <= line) { found = targets[i]; }
+      else { break; }
+    }
+    // no fim da página, ativa sempre o último
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 40) {
+      found = targets[targets.length - 1];
+    }
+    if (found === current) return;
+    current = found;
+    links.forEach(function(a){ a.classList.remove('active'); });
+    var a = map[found.id];
+    if (!a) return;
+    a.classList.add('active');
+    if (nav && (a.offsetLeft < nav.scrollLeft || a.offsetLeft + a.offsetWidth > nav.scrollLeft + nav.clientWidth)) {
+      nav.scrollTo({left: Math.max(0, a.offsetLeft - 90), behavior: 'smooth'});
+    }
+  }
+
+  window.addEventListener('scroll', spy, {passive:true});
+  window.addEventListener('resize', spy, {passive:true});
+  spy();
+})();
+</script>
+</body>
+</html>
